@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Tanisha Jha — Product Quest</title>
-<meta name="description" content="Tanisha Jha — product-minded data scientist at UC Riverside. Explore her PM work at Cisco and Sony as a tiny walkable game.">
+<meta name="description" content="Tanisha Jha — product-minded data scientist at UC Riverside. Explore her PM work at Lenovo, Cisco and Sony as a tiny walkable game.">
 <meta property="og:title" content="Tanisha Jha — Product Quest">
-<meta property="og:description" content="Walk through my PM + AI work like a game. Cisco, Sony, robotics, and more.">
+<meta property="og:description" content="Walk through my PM + AI work like a game. Lenovo, Cisco, Sony, robotics, and more.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +145,7 @@ a{color:inherit}
 <div id="hud">
   <div class="brand panel">TANISHA JHA<small>★ Product Quest</small></div>
   <div class="prog panel">
-    <div class="ptext"><b id="pcount">0/13</b> places discovered · <b id="xp">0</b> XP · <span id="rank">New Visitor</span></div>
+    <div class="ptext"><b id="pcount">0/14</b> places discovered · <b id="xp">0</b> XP · <span id="rank">New Visitor</span></div>
     <div class="bar"><i id="pbar"></i></div>
   </div>
   <div class="hbtns">
@@ -171,7 +171,7 @@ a{color:inherit}
   <div class="ibox">
     <div class="kick">★ A PLAYABLE PORTFOLIO ★</div>
     <h1>TANISHA JHA</h1>
-    <p>Product manager who builds. Data Science @ UC Riverside '27, with PM internships at Cisco and Sony. Walk around my town. Every building is a chapter, and the loot is real numbers.</p>
+    <p>Product manager who builds. Data Science @ UC Riverside '27, with PM internships at Cisco and Sony, now leading a Lenovo consulting team. Walk around my town. Every building is a chapter, and the loot is real numbers.</p>
     <div class="pick">CHOOSE YOUR CHARACTER</div>
     <div class="chars" id="chars" role="group" aria-label="Choose your character"></div>
     <div class="ibtns">
@@ -189,95 +189,98 @@ a{color:inherit}
 const EMAIL='tanishajha0608@gmail.com', LINKEDIN='https://www.linkedin.com/in/tanishajha0608', GITHUB='https://github.com/tanishajha0608', RESUME_PDF='';
 
 const SKILLS=[
- ['Product & Strategy','#ff5d73',['Stakeholder Management','BRDs / PRDs','Build-vs-Buy Analysis','Roadmapping','Agile / Scrum']],
- ['AI / ML','#6c4ab6',['LLM / API Integration','Agentic Workflow Design','Feature Engineering','Model Evaluation','NLP']],
- ['Languages','#3a7bd5',['Python','SQL','R','C / C++','JavaScript / Node.js']],
- ['Cloud & Data','#2ec4b6',['AWS (SageMaker, Bedrock)','Google Cloud','Snowflake','MongoDB','PostgreSQL','MQTT']],
- ['Tools','#f2a541',['Git','Jira','Tableau']]
+ ['Product','#ff5d73',['PRDs','Roadmapping','User Research','A/B Testing','Build-vs-Buy','Competitive Analysis','Buyer Personas']],
+ ['AI','#6c4ab6',['LLM Evaluation','Agentic Workflows','Prompt Engineering','AWS Bedrock','Gemini','Snowflake Cortex']],
+ ['Data & Code','#2ec4b6',['Python','SQL','JavaScript','MongoDB','PostgreSQL','Tableau','Jira']]
 ];
 const PROJECTS=[
- {name:'ClassMates+',sub:'Campus connection app',stack:'Next.js · Vercel · MongoDB · Claude',when:'Aug 2025',
-  stats:[['200+','UCR students using it'],['25–75%','cheaper ride-shares']],
-  bullets:['Built and launched a campus <b>ride-sharing and group-matching app</b> used by <b>200+ UCR students</b>','Ran <b>A/B tests and EDA</b> on usage patterns to refine the ride-matching algorithm, cutting students\' ride-share costs <b>25–75%</b>']},
- {name:'Restaurant Success Prediction',sub:'What makes a restaurant win?',stack:'Python · scikit-learn · NLTK · Yelp',when:'Feb 2025',
-  stats:[['7M+','reviews analyzed'],['3','model families validated']],
-  bullets:['Analyzed <b>7M+ Yelp reviews</b> with NLP pipelines and SQL to uncover the key drivers of restaurant success','Validated findings with <b>classification, clustering, and regression</b> models']}
+ {name:'ClassMates+',role:'Founder, Campus Ride-Sharing App',sub:'Campus ride-sharing app',stack:'Next.js · Vercel · MongoDB · Claude',when:'Jun 2025',
+  stats:[['200+','UCR students in the pilot'],['−58%','per-rider cost']],
+  bullets:['Piloted a <b>ride-matching app</b> with <b>200+ UCR students</b>; A/B-tested matching to cut per-rider cost <b>58%</b>']}
 ];
 
 const ZONES=[
  {id:'about',name:'Home Base',emoji:'🏠',type:'house',x:620,y:560,w:260,h:170,street:800,color:'#ff5d73',wall:'#ffe9d6',roof:'#e0485f',roofType:'peak',win:'#8fd3ff',
   title:"Hi, I'm Tanisha 👋",meta:"Product-minded data scientist · UC Riverside, Class of 2027",
-  intro:"I'm a product manager who builds. I look for the manual process nobody wants to own, decide whether to build or buy, and ship the AI workflow that fixes it. I've done that at Cisco, at Sony, and on campus.",
+  intro:"I'm a product manager who builds. I look for the manual process nobody wants to own, decide whether to build or buy, and ship the AI workflow that fixes it. I've done that at Cisco, at Sony, and on campus, and right now I'm leading a student consulting team for Lenovo.",
   loot:[['+37%','LLM-crawler discoverability at Cisco'],['22 hrs/wk','of manual work automated at Cisco'],['$15K/yr','saved at Sony']],
-  bullets:['<b>Looking for:</b> new-grad Product Manager / APM and Forward Deployed Engineer roles, starting Fall 2027','<b>What I\'m good at:</b> framing the problem, making build-vs-buy calls, and shipping LLM and data products to production','<b>How to play:</b> every building in town is a chapter. Visit all 13 for a small surprise.'],
+  bullets:['<b>Looking for:</b> new-grad Product Manager / APM and Forward Deployed Engineer roles, starting Fall 2027','<b>What I\'m good at:</b> framing the problem, making build-vs-buy calls, and shipping LLM and data products to production','<b>How to play:</b> every building in town is a chapter. Visit them all for a small surprise.'],
   bulletsTitle:'🧭 Player profile',tags:['Product Management','AI Products','Data Science','Agentic Workflows','FDE']},
 
+ {id:'lenovo',name:'Lenovo Office',emoji:'💻',type:'office',x:1960,y:1020,w:280,h:210,street:1280,color:'#e2231a',wall:'#f4f4f6',roof:'#2b2b33',roofType:'flat',win:'#9fd0ff',
+  title:'Project Manager, Technical Sales Consulting',org:'Lenovo (via Highlander Consulting Group)',short:'Lenovo',when:'Oct 2026 – Present',
+  intro:'Why do North American business buyers pick a MacBook over a ThinkPad? My team is finding out.',
+  loot:[['4','buyer personas: IT, procurement, executives, end users'],['North America','business buyers studied'],['Website + dashboards','for Lenovo\'s commercial team']],
+  bullets:['Lead a student consulting team analyzing <b>why North American business buyers choose MacBook over ThinkPad</b>','Building <b>buyer personas</b> for IT, procurement, executives and end users to flag segments likely to switch to Mac','Turning findings into a <b>website and dashboards</b> for Lenovo\'s commercial team'],
+  achievement:['Team Lead','Leading a student consulting team on a live competitive question for Lenovo.'],
+  tags:['Competitive Analysis','Buyer Personas','User Research','Dashboards','Technical Sales']},
+
  {id:'cisco',name:'Cisco Tower',emoji:'🌐',type:'tower',x:160,y:110,w:280,h:300,street:450,color:'#3a7bd5',wall:'#d7e8fa',roof:'#2f5d9b',roofType:'flat',win:'#5b9be0',
-  title:'Product Management Intern',org:'Cisco Systems · Customer Experience',where:'San Jose, CA',when:'Jun 2026 – Present',
+  title:'Product Management Intern',org:'Cisco Systems · Customer Experience',where:'San Jose, CA',when:'Jun 2026 – Sep 2026',
   intro:'Three problems, three shipped fixes. Each time I picked the faster, cheaper path over a big rebuild.',
   loot:[['+37%','LLM-crawler discoverability'],['12 hrs/wk','saved monitoring 10,000+ at-risk accounts'],['10 hrs/wk','cut from status reporting']],
-  bullets:['Spotted that LLM crawlers were finding less of Cisco\'s documentation; shipped an <b>llms.txt generation agent</b> instead of a costly re-architecture, increasing crawler discoverability <b>37%</b>','Found a manual process for monitoring <b>10,000+ at-risk accounts</b>; scoped and shipped a <b>Snowflake Cortex</b> pipeline that automated the lookups, saving <b>12 hours/week</b>','Cut reporting time <b>10 hrs/week</b> by shipping an <b>agentic workflow</b> that auto-generates telemetry migration status reports'],
+  bullets:['Shipped one of Cisco\'s <b>first AI documentation solutions</b>: after log analysis and <b>4 engineer interviews</b>, built an <b>llms.txt agent</b> that raised AI-crawler discoverability of Cisco docs <b>37%</b> without a costly site rebuild','Launched a <b>Snowflake Cortex</b> pipeline with Renewals that flags <b>10,000+ at-risk accounts</b>, saving <b>12 hrs/week</b>','Launched an <b>agentic workflow</b> that auto-generates telemetry migration reports, saving <b>10 hrs/week</b>'],
   achievement:['Early Adopter','Worked on one of Cisco\'s <b>first AI solutions for documentation</b>.'],
   tags:['AI Agents','llms.txt','Snowflake Cortex','Agentic Workflows','Customer Experience']},
 
  {id:'sony',name:'Sony Studio Lot',emoji:'🎬',type:'studio',x:1380,y:170,w:360,h:240,street:450,color:'#f2a541',wall:'#f3e4c8',roof:'#c96f2d',roofType:'arch',win:'#ffd98a',
   title:'Product Management & Data Analytics Intern',org:'Sony Pictures Entertainment · TV Production',where:'Los Angeles, CA',when:'Jan 2026 – Apr 2026',
-  intro:'I made the build-vs-buy call on a vendor tool, then built its replacement.',
-  loot:[['$15K/yr','saved by replacing a third-party vendor'],['5+','production GPT tools shipped'],['−40%','PRD drafting time']],
-  bullets:['Evaluated build-vs-buy options for script coverage; shipped an <b>AWS-based AI tool</b> in-house, replacing a third-party vendor and saving <b>$15,000 annually</b>','Shipped <b>5+ production GPT tools</b> for production and corporate workflows, reducing PRD drafting time <b>40%</b>','Teams could present the tools\' AI-generated outputs <b>directly to the SPTS president</b>'],
+  intro:'I talked to the producers, made the build-vs-buy call on a vendor tool with Legal, then built its replacement.',
+  loot:[['$15K/yr','saved by replacing a third-party vendor'],['5+','GPT tools in production use'],['−63%','PRD drafting time']],
+  bullets:['Interviewed <b>8 producers</b> to map script-coverage pain points and led a <b>build-vs-buy decision</b> (cost, turnaround, IP risk) with Legal','Launched an in-house <b>AWS Bedrock</b> tool that replaced a vendor, saving <b>$15K/year</b>','Translated production pain points into <b>5+ GPT tools</b> now in production use, cutting PRD drafting time <b>63%</b>; presented results to the <b>President of Sony Pictures Television Studios</b>'],
   achievement:['Boss Battle Cleared','Presented my work directly to the <b>president of Sony Pictures Television Studios</b>, who is also a co-producer of <b><i>New Girl</i></b>.'],
-  tags:['Build vs. Buy','AWS','GPT','Workflow Automation','Media & Entertainment']},
+  tags:['Build vs. Buy','User Research','AWS Bedrock','GPT','Workflow Automation','Media & Entertainment']},
 
  {id:'bourns',name:'Bourns Lab',emoji:'🧪',type:'lab',x:560,y:170,w:300,h:240,street:450,color:'#22a99c',wall:'#f4f1ea',roof:'#2aa89c',roofType:'peak',win:'#9be7df',
   title:'AI Product Intern',org:'Bourns College of Engineering, UCR',where:'Riverside, CA',when:'Jun 2025 – Present',
-  intro:'Faculty can now ask plain-English questions about how their students are learning.',
-  loot:[['100+','students covered'],['50+','topics you can query'],['7,000+','interaction records analyzed']],
-  bullets:['Scoped an <b>AI analytics product</b> that lets faculty query insights across 100+ students and 50+ topics in natural language, powered by <b>GPT and MongoDB</b>','Identified key engagement metrics from <b>7,000+ interaction records</b> by scoping and shipping a <b>Node.js analytics controller</b>'],
-  achievement:['Built for the Professors','Faculty now get answers about 100+ students by asking in plain English.'],
-  tags:['GPT','MongoDB','Node.js','EdTech','Natural-language analytics']},
+  intro:'Instructors can now ask plain-English questions about how their students are doing, and get answers they can trust.',
+  loot:[['43→86%','answer accuracy after evals'],['5–10 hrs/wk','saved per instructor'],['−45%','AI costs via caching']],
+  bullets:['Launched a <b>plain-English student-performance Q&amp;A tool</b> used by <b>3 instructors</b>, saving <b>5–10 hrs/week</b>','Built an <b>eval suite</b> and benchmarked <b>3 Gemini models</b>, doubling answer accuracy from <b>43% to 86%</b>','Added a check <b>blocking unsafe AI-generated database queries</b>; cut AI costs <b>45%</b> by caching repeat questions'],
+  achievement:['Accuracy Doubled','Evals took the tool from 43% to 86% correct answers.'],
+  tags:['Gemini','LLM Evaluation','AI Safety','Caching','EdTech']},
 
  {id:'hcg',name:'Consulting Café',emoji:'☕',type:'cafe',x:140,y:560,w:280,h:180,street:800,color:'#c75b39',wall:'#f6e3cf',roof:'#7a3b2a',roofType:'flat',win:'#ffe1a8',
   title:'Data Analytics Consultant',org:'Highlander Consulting Group',where:'Remote',when:'Oct 2023 – Present',
-  intro:'Data work for early-stage startup clients, from pipelines to performance.',
-  loot:[['+22%','lead-scoring prediction accuracy'],['+25%','client engagement'],['−40%','load times']],
-  bullets:['Improved lead-scoring prediction accuracy <b>22%</b> for early-stage startup clients by building <b>Python/SQL pipelines</b> that processed multi-million-row datasets','Drove a <b>25%</b> increase in client engagement by optimizing <b>AWS APIs</b> and cutting load times <b>40%</b>'],
-  achievement:['Longest-Running Quest','Consulting for startup clients since freshman year (Oct 2023 – present).'],
-  tags:['Python','SQL','AWS','Predictive Modeling','Client Work']},
+  intro:'Strategy and data work for real clients, from customer research to database pipelines.',
+  loot:[['150+','people surveyed'],['8,000+','students reached by a campus partnership'],['12 → 1','spreadsheets replaced by one database']],
+  bullets:['Led a <b>5-person team</b> for a fast-food chain losing Gen Z customers; ran a <b>150+ person survey</b> and interviews, found brand perception was the main barrier, and set up a campus partnership reaching <b>8,000+ students</b>','Replaced an edtech client\'s <b>12 disconnected spreadsheets</b> with a <b>PostgreSQL</b> database fed by automated <b>Python/SQL pipelines</b>, giving real-time reporting on <b>200+ students across 6 schools</b>'],
+  achievement:['Longest-Running Quest','Consulting for clients since freshman year (Oct 2023 – present).'],
+  tags:['User Research','Surveys','PostgreSQL','Python','SQL','Client Work']},
 
  {id:'aisc',name:'AI Collective Hall',emoji:'🤖',type:'hall',x:1560,y:540,w:300,h:200,street:800,color:'#6c4ab6',wall:'#ece6fb',roof:'#5a3d9e',roofType:'peak',win:'#c7b6ff',
   title:'President',org:'Artificial Intelligence Student Collective',where:'UC Riverside',when:'Jun 2024 – Jun 2026',
-  intro:'I ran a 50+ member AI club the way you would run a small product org.',
-  loot:[['+33%','member engagement'],['50+','members'],['+40%','project execution efficiency']],
-  bullets:['Increased engagement <b>33%</b> among 50+ members by launching workshops on <b>AI simulation, inference, and statistical modeling</b>','Improved project execution efficiency <b>40%</b> by designing governance workflows and <b>Jira-based tracking</b>'],
+  intro:'I ran UCR\'s AI club the way you would run a small product org.',
+  loot:[['63→92%','on-time project delivery'],['4','projects tracked in Jira'],['200+','summit workshop attendees']],
+  bullets:['Raised on-time project delivery from <b>63% to 92%</b> across <b>4 projects</b> by introducing <b>Jira tracking</b>','Co-led a <b>90-minute workshop on responsible AI in education</b> at the IEDRC AI Summit for <b>200+ attendees</b>'],
   achievement:['Club President','Led UCR\'s AI Student Collective for two years.'],
-  tags:['Leadership','Jira','Community','Workshops']},
+  tags:['Leadership','Jira','Program Management','Responsible AI']},
 
  {id:'summit',name:'Summit Stage',emoji:'🎤',type:'stage',x:1880,y:190,w:300,h:220,street:450,color:'#d6336c',wall:'#2a1438',roof:'#1b1430',roofType:'flat',win:'#ffd35e',
   title:'Speaker · IEDRC AI Summit',org:'Co-led with Atharva Nevasekar & Rishi Dave',where:'Inland Empire, CA',when:'',
   intro:'Growing up in the Bay Area, I was surrounded by the people <i>building</i> AI. At UC Riverside I met the people <i>living with it</i>: teachers fitting AI into their classrooms in real time, students using ChatGPT because it\'s free and it works, and professionals told to "adapt to AI" with little guidance. That gap is growing fast.',
   loot:[['200+','people in the audience'],['90 min','lecture + hands-on workshop'],['3','audiences: educators, students, professionals']],
-  bullets:['Co-led a <b>90-minute lecture and workshop</b> at the IEDRC AI Summit for <b>200+ attendees</b>','Goal: stop treating AI as a threat and teach people to use it as a <b>co-pilot</b>, with a focus on educators, students, and working professionals','The question I keep asking on my path to AI PM: <b>how do companies scale AI adoption in education ethically and responsibly, without leaving people behind?</b>'],
+  bullets:['Co-led a <b>90-minute workshop on responsible AI in education</b> at the IEDRC AI Summit for <b>200+ attendees</b>','Goal: stop treating AI as a threat and teach people to use it as a <b>co-pilot</b>, with a focus on educators, students, and working professionals','The question I keep asking on my path to AI PM: <b>how do companies scale AI adoption in education ethically and responsibly, without leaving people behind?</b>'],
   achievement:['Main Stage','Spoke to <b>200+ people</b> at an AI education summit.'],
   tags:['Public Speaking','AI Education','AI Adoption','Responsible AI']},
 
  {id:'robotics',name:'Robotics Greenhouse',emoji:'🌱',type:'greenhouse',x:160,y:1030,w:300,h:200,street:1280,color:'#2f9a52',wall:'#c9f0d4',roof:'#8fd6a2',roofType:'arch',win:'#e8fff0',
   title:'Data Science Lead',org:'Lenovo-Sponsored Autonomous Robotics',where:'UC Riverside',when:'Oct 2025 – May 2026',
-  intro:'We taught a robot to look after plants on its own.',
-  loot:[['98%','prediction accuracy'],['Real-time','soil sensor data'],['Low-latency','MQTT + Bluetooth control']],
-  bullets:['Built an <b>ML pipeline</b> that analyzes real-time soil sensor data (moisture, water content) and generates care recommendations with <b>98% prediction accuracy</b>','Enabled <b>autonomous robot operation</b> through low-latency MQTT/Bluetooth device coordination'],
-  achievement:['98% Club','The plant-care model was right 98% of the time.'],
-  tags:['Machine Learning','IoT Sensors','MQTT','Bluetooth','Robotics']},
+  intro:'We taught a rover to look after plants on its own. I owned the data pipeline.',
+  loot:[['89%','ML care-recommendation accuracy'],['Real-time','soil sensor stream over MQTT'],['Live','dashboard for the team']],
+  bullets:['Led the <b>data pipeline</b> for an autonomous rover, streaming real-time soil sensor data over <b>MQTT</b> into <b>FastAPI</b> and <b>Azure SQL Edge (Docker)</b>','Powered <b>ML care recommendations (89% accuracy)</b> and a <b>live dashboard</b>'],
+  achievement:['Rover Wrangler','Kept an autonomous rover\'s plant-care model fed with live sensor data.'],
+  tags:['Data Pipelines','MQTT','FastAPI','Azure SQL Edge','Docker','Robotics']},
 
  {id:'arcade',name:'Project Arcade',emoji:'🕹️',type:'arcade',x:600,y:1010,w:320,h:220,street:1280,color:'#e84a8a',wall:'#2b1d4a',roof:'#1a1030',roofType:'flat',win:'#ff7ac0',
-  title:'Side Quests',meta:'Things I built because I wanted them to exist',custom:'projects',achievement:['Real Users Unlocked','ClassMates+ is used by 200+ UCR students.']},
+  title:'Side Quests',meta:'Things I built because I wanted them to exist',custom:'projects',achievement:['Real Users Unlocked','ClassMates+ was piloted with 200+ UCR students.']},
 
  {id:'skills',name:'Skill Tree',emoji:'🌳',type:'tree',cx:1330,cy:1150,street:1280,color:'#5aa832',
-  title:'Skill Tree',meta:'Five branches, each one leveled up on real projects',custom:'skills'},
+  title:'Skill Tree',meta:'Three branches, each one leveled up on real projects',custom:'skills'},
 
  {id:'library',name:'UCR Library',emoji:'📚',type:'library',x:1580,y:1020,w:280,h:210,street:1280,color:'#8a5a44',wall:'#f1e4cf',roof:'#7d4b37',roofType:'peak',win:'#ffe7a8',
   title:'University of California, Riverside',meta:'B.S. Data Science · Expected June 2027 · Riverside, CA',
   intro:'Where the data science foundations come from.',
-  bulletsTitle:'📖 Coursework',bullets:['Data Structures & Algorithms','Software Construction','Artificial Intelligence','Database Management','Data Ethics'],
+  bulletsTitle:'📖 Coursework',bullets:['Data Structures & Algorithms','Artificial Intelligence','Database Systems','Software Construction'],
   tags:['B.S. Data Science','Class of 2027']},
 
  {id:'hobbies',name:'Weekend Club',emoji:'🪂',type:'clubhouse',x:1960,y:560,w:280,h:180,street:800,color:'#ff8a3d',wall:'#fff1dc',roof:'#ff8a3d',roofType:'peak',win:'#a8e6ff',
@@ -508,7 +511,7 @@ const jingle=(n=[523,659,784,1047])=>n.forEach((f,i)=>setTimeout(()=>blip(f,.13,
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
 const overlay=$('overlay'),mcontent=$('mcontent'),modal=overlay.querySelector('.modal');
-const RANKS=[[0,'New Visitor'],[2,'Curious Recruiter'],[5,'Talent Scout'],[8,'Hiring Hero'],[13,'🏆 Legendary Recruiter']];
+const RANKS=[[0,'New Visitor'],[2,'Curious Recruiter'],[5,'Talent Scout'],[9,'Hiring Hero'],[TOTAL,'🏆 Legendary Recruiter']];
 function updateHUD(){
   const n=visited.size;$('pcount').textContent=n+'/'+TOTAL;$('xp').textContent=n*100;$('pbar').style.width=(n/TOTAL*100)+'%';
   let rk=RANKS[0][1];RANKS.forEach(([k,t])=>{if(n>=k)rk=t});$('rank').textContent=rk;
@@ -517,7 +520,7 @@ let toastT;function toast(html){const t=$('toast');t.innerHTML=html;t.classList.
 function nextZone(cur){const order=ZONES.filter(z=>z.id!==cur);return order.find(z=>!visited.has(z.id))||(cur!=='contact'?byId('contact'):byId('about'));}
 function lootHTML(l){return `<div class="loot">${l.map(([n,s])=>`<div class="stat"><b>${n}</b><span>${s}</span></div>`).join('')}</div>`}
 function customHTML(z){
-  if(z.custom==='projects')return `<p class="m-intro">Two cabinets, two side projects. Insert coin.</p>`+PROJECTS.map(p=>`<div class="cab"><h3>🕹️ ${p.name}</h3><div class="k">${p.sub.toUpperCase()} · ${p.when.toUpperCase()}<br>${p.stack}</div>${lootHTML(p.stats)}<ul style="margin-top:12px">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
+  if(z.custom==='projects')return `<p class="m-intro">One cabinet so far, with more on the way. Insert coin.</p>`+PROJECTS.map(p=>`<div class="cab"><h3>🕹️ ${p.name}</h3><div class="k">${p.sub.toUpperCase()} · ${p.when.toUpperCase()}<br>${p.stack}</div>${lootHTML(p.stats)}<ul style="margin-top:12px">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
   if(z.custom==='skills')return `<p class="m-intro">Every branch was grown on a real project, not a tutorial.</p>`+SKILLS.map(([n,c,list])=>`<div class="branch" style="--bc:${c}"><h4>${n.toUpperCase()}</h4><div class="tags" style="margin:0">${list.map(s=>`<span class="tag">${s}</span>`).join('')}</div></div>`).join('');
   if(z.custom==='contact')return `<p class="m-intro">Thanks for walking through my town! I'm looking for <b>new-grad PM / APM and Forward Deployed Engineer</b> roles starting Fall 2027, especially on teams shipping AI products. I'd love to chat.</p>
    <div class="links"><a class="btn big" href="mailto:${EMAIL}?subject=Saw%20your%20Product%20Quest%20portfolio">✉️ EMAIL ME</a><a class="btn alt" href="${LINKEDIN}" target="_blank" rel="noopener">in LINKEDIN</a><a class="btn alt" href="${GITHUB}" target="_blank" rel="noopener">⌘ GITHUB</a>${RESUME_PDF?`<a class="btn alt" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 RÉSUMÉ PDF</a>`:''}</div>
@@ -548,20 +551,18 @@ function openZone(z){
 function warpTo(z){burst(P.x,P.y-20,'#ffffff');P.x=z.door.x;P.y=z.door.y+22;P.face='up';burst(P.x,P.y-20,'#ffc94a');}
 function travelHTML(){
   return `<div class="m-head" style="--zc:#6c4ab6"><div class="m-emoji">🗺️</div><div><div class="m-loc">FAST TRAVEL</div><h2 id="mtitle">Where to?</h2><div class="m-meta">Short on time? Jump straight to any chapter.</div></div></div>
-  <div class="travel">${ZONES.map(z=>`<button data-go="${z.id}" class="${visited.has(z.id)?'done':''}"><span class="e">${z.emoji}</span><span>${z.name}<small>${z.id==='about'?'Intro':z.id==='contact'?'Get in touch':(z.org?z.org.split(' · ')[0]:z.title)}</small></span>${visited.has(z.id)?'<span class="ck">✓</span>':''}</button>`).join('')}</div>`;
+  <div class="travel">${ZONES.map(z=>`<button data-go="${z.id}" class="${visited.has(z.id)?'done':''}"><span class="e">${z.emoji}</span><span>${z.name}<small>${z.id==='about'?'Intro':z.id==='contact'?'Get in touch':(z.short||(z.org?z.org.split(' · ')[0]:z.title))}</small></span>${visited.has(z.id)?'<span class="ck">✓</span>':''}</button>`).join('')}</div>`;
 }
 function resumeHTML(){
-  const item=z=>`<div class="r-item"><div class="r-row"><b>${z.org}</b><span>${z.where}</span></div><div class="r-row sub"><i>${z.title}</i><span>${z.when}</span></div><ul>${z.bullets.map(b=>`<li>${b}</li>`).join('')}${['cisco','sony'].includes(z.id)?`<li>${z.achievement[1]}</li>`:''}</ul></div>`;
-  const rob=byId('robotics');
+  const item=z=>`<div class="r-item"><div class="r-row"><b>${z.org}</b><span>${z.when}</span></div><div class="r-row sub"><i>${z.title}</i><span>${z.where||''}</span></div><ul>${z.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+  const cm=PROJECTS[0];
   return `<div class="resume"><h1 id="mtitle">Tanisha Jha</h1>
   <div class="c"><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/tanishajha0608</a> · <a href="${GITHUB}" target="_blank" rel="noopener">github.com/tanishajha0608</a></div>
-  <p>Product-focused data science student at UC Riverside with PM experience at Cisco and Sony, shipping AI products from problem definition through production. Seeking new-grad PM / APM and FDE roles, Fall 2027.</p>
-  <h3>EXPERIENCE</h3>${['cisco','sony','bourns'].map(id=>item(byId(id))).join('')}
-  <h3>LEADERSHIP</h3>${['hcg','aisc'].map(id=>item(byId(id))).join('')}
-  <h3>SPEAKING</h3>${(z=>`<div class="r-item"><div class="r-row"><b>IEDRC AI Summit · Speaker</b><span>${z.where}</span></div><div class="r-row sub"><i>${z.org}</i></div><ul>${z.bullets.slice(0,2).map(b=>`<li>${b}</li>`).join('')}</ul></div>`)(byId('summit'))}
-  <h3>PROJECTS</h3><div class="r-item"><div class="r-row"><b>${rob.org} · ${rob.title}</b><span>${rob.when}</span></div><ul>${rob.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
-  ${PROJECTS.map(p=>`<div class="r-item"><div class="r-row"><b>${p.name}</b><span>${p.when}</span></div><div class="r-row sub"><i>${p.stack}</i></div><ul>${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('')}
-  <h3>EDUCATION</h3><div class="r-item"><div class="r-row"><b>University of California, Riverside</b><span>Expected Jun 2027</span></div><div class="r-row sub"><i>B.S., Data Science</i></div><ul><li>Courses: ${byId('library').bullets.join(', ')}</li></ul></div>
+  <p>Product-focused data science student at UC Riverside with PM experience at Cisco and Sony, now leading a Lenovo consulting team, shipping AI products from user research through production. Seeking new-grad PM / APM and FDE roles, Fall 2027.</p>
+  <h3>EDUCATION</h3><div class="r-item"><div class="r-row"><b>University of California, Riverside</b><span>Expected Jun 2027</span></div><div class="r-row sub"><i>B.S. in Data Science</i></div><ul><li>Coursework: ${byId('library').bullets.join(', ')}</li></ul></div>
+  <h3>EXPERIENCE</h3>${['lenovo','cisco','sony','bourns'].map(id=>item(byId(id))).join('')}
+  <h3>LEADERSHIP &amp; PROJECTS</h3><div class="r-item"><div class="r-row"><b>${cm.name}</b><span>${cm.when}</span></div><div class="r-row sub"><i>${cm.role}</i></div><ul>${cm.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+  ${['hcg','aisc','robotics'].map(id=>item(byId(id))).join('')}
   <h3>SKILLS</h3>${SKILLS.map(([n,,l])=>`<div style="margin-bottom:5px"><b>${n}:</b> ${l.join(', ')}</div>`).join('')}
   <h3>INTERESTS</h3><div>Extreme sports (skydiving), cooking, impressionist art in oil pastels, dystopian novels</div>
   </div><div class="m-foot">${RESUME_PDF?`<a class="btn" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 DOWNLOAD PDF</a>`:'<span></span>'}<button class="btn alt" data-play="1">▶ BACK TO THE GAME</button></div>`;
@@ -663,7 +664,7 @@ function drawSkillTree(z){const{cx,cy}=z;
   ctx.fillStyle='#57361f';ctx.fillRect(cx+8,cy-106,8,80);
   [[0,-170,108,'#2f7d3a'],[-80,-128,64,'#2f7d3a'],[80,-128,64,'#2f7d3a'],[0,-185,92,'#3f9a46'],[-35,-210,50,'#55b04f'],[30,-150,42,'#4aa648'],[-14,-226,22,'#7ad06a']].forEach(([dx,dy,r,c])=>{ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,r);});
   const fr=[[-70,-150],[60,-200],[-20,-120],[85,-120],[-50,-230],[10,-250],[40,-110],[-95,-110],[20,-180],[-40,-185]];
-  fr.forEach(([dx,dy],i)=>{const c=SKILLS[i%5][1];const p=1+Math.sin(T*3+i)*.18;ctx.fillStyle=c+'55';circ(ctx,cx+dx,cy+dy,13*p);ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,8);ctx.fillStyle='rgba(255,255,255,.7)';circ(ctx,cx+dx-3,cy+dy-3,2.5);});
+  fr.forEach(([dx,dy],i)=>{const c=SKILLS[i%SKILLS.length][1];const p=1+Math.sin(T*3+i)*.18;ctx.fillStyle=c+'55';circ(ctx,cx+dx,cy+dy,13*p);ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,8);ctx.fillStyle='rgba(255,255,255,.7)';circ(ctx,cx+dx-3,cy+dy-3,2.5);});
   drawSign(ctx,cx,cy-44,'SKILL TREE','🌳');
 }
 function drawChar(c,x,y,f,ph,bob,moving,id){
