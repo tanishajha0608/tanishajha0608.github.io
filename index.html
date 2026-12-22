@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Tanisha Jha — Product Quest</title>
-<meta name="description" content="Tanisha Jha — product-minded data scientist at UC Riverside. Explore her PM work at Lenovo, Cisco and Sony as a tiny walkable game.">
+<meta name="description" content="Tanisha Jha — product-minded data scientist at UC Riverside. Pick what you're hiring for (PM, AI engineering / FDE, data, or technical consulting) and explore her work as a tiny walkable game.">
 <meta property="og:title" content="Tanisha Jha — Product Quest">
-<meta property="og:description" content="Walk through my PM + AI work like a game. Lenovo, Cisco, Sony, robotics, and more.">
+<meta property="og:description" content="Tell me what you're hiring for, then walk through the work that fits: Cisco, Sony, Lenovo, LLM systems, data pipelines and more.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +122,33 @@ a{color:inherit}
 .char[aria-pressed=true] canvas{animation:hop .8s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(-8px)}}
 
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 10px;max-width:620px}
+.roles.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rolebtn{padding:12px 6px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.3);border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .1s,border-color .1s,background .1s}
+.rolebtn:hover{transform:translateY(-3px);border-color:#fff}
+.rolebtn .re{font-size:26px;line-height:1}
+.rolebtn b{font-family:var(--pix);font-size:8px;line-height:1.5}
+.rolebtn small{font-size:11.5px;opacity:.8}
+.rolebtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--accent)}
+.rolehint{font-family:var(--pix);font-size:8px;color:#ff9fb0;height:0;overflow:hidden;opacity:0;transition:.2s}
+.rolehint.show{height:auto;opacity:1;margin:4px 0 8px}
+.ibox .pick{margin-top:14px}
+.why{margin:0 0 16px;padding:12px 14px;border:3px solid var(--ink);border-left:10px solid var(--rc);border-radius:8px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.why small{display:block;font-family:var(--pix);font-size:8px;color:var(--ink);margin-bottom:6px;line-height:1.5}
+.why div{font-size:14.5px;line-height:1.45}
+.travel button.star{background:#fff3d1}
+.travel .tp{display:block;font-family:var(--pix);font-size:7px;color:#d6336c;margin-top:4px}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:20px 24px 24px}
+.rolegrid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);text-align:center}
+.rolegrid button .e{font-size:32px}
+.rolegrid button b{font-family:var(--pix);font-size:9px;line-height:1.5}
+.rolegrid button small{font-size:12px;opacity:.75}
+.rolegrid button.on{background:var(--gold);box-shadow:4px 4px 0 var(--rc)}
+.rtag{display:inline-flex;align-items:center;gap:10px;font-family:var(--pix);font-size:8px;padding:7px 10px;margin-bottom:14px;background:var(--rc);color:#fff;border:2px solid var(--ink);border-radius:6px}
+.rtag button{font-family:var(--pix);font-size:7px;padding:4px 6px;background:#fff;border:2px solid var(--ink);border-radius:4px}
 @media (max-width:760px){
+  .roles{grid-template-columns:repeat(2,1fr)}
   #hud{top:8px;left:8px;right:8px;flex-wrap:wrap;gap:8px}
   .brand{display:none}
   .prog{flex:1 1 100%;order:2;padding:6px 10px}
@@ -134,7 +160,7 @@ a{color:inherit}
   .resume{padding:20px 18px 6px}
   #toast{top:118px}
 }
-@media print{#hud,#prompt,#hint,#mini,#toast,canvas,#intro,.close,.m-foot{display:none!important}#overlay{position:static;background:none;padding:0}.modal{box-shadow:none;border:none;max-height:none}html,body{overflow:visible;height:auto}}
+@media print{.rtag button{display:none}#hud,#prompt,#hint,#mini,#toast,canvas,#intro,.close,.m-foot{display:none!important}#overlay{position:static;background:none;padding:0}.modal{box-shadow:none;border:none;max-height:none}html,body{overflow:visible;height:auto}}
 </style>
 </head>
 <body>
@@ -149,6 +175,7 @@ a{color:inherit}
     <div class="bar"><i id="pbar"></i></div>
   </div>
   <div class="hbtns">
+    <button class="hbtn" id="bRole" title="What are you hiring for? (H)">🎯 <span id="rlabel">ROLE</span></button>
     <button class="hbtn" id="bTravel" title="Fast travel (M)">🗺️ Fast travel</button>
     <button class="hbtn" id="bResume" title="Résumé view (R)">📄 Résumé</button>
     <button class="hbtn" id="bSound" aria-label="Toggle sound">🔊</button>
@@ -171,14 +198,17 @@ a{color:inherit}
   <div class="ibox">
     <div class="kick">★ A PLAYABLE PORTFOLIO ★</div>
     <h1>TANISHA JHA</h1>
-    <p>Product manager who builds. Data Science @ UC Riverside '27, with PM internships at Cisco and Sony, now leading a Lenovo consulting team. Walk around my town. Every building is a chapter, and the loot is real numbers.</p>
-    <div class="pick">CHOOSE YOUR CHARACTER</div>
+    <p>Data Science @ UC Riverside '27, with PM internships at Cisco and Sony and a Lenovo consulting team I lead. Every building in my town is a chapter, and the loot is real numbers. Tell me what you're hiring for and I'll point you to the work that fits.</p>
+    <div class="pick">① WHAT ARE YOU HIRING FOR?</div>
+    <div class="roles" id="roles" role="group" aria-label="What are you hiring for?"></div>
+    <div class="rolehint" id="rolehint">Pick a role first, so I can show you the right work.</div>
+    <div class="pick">② CHOOSE YOUR CHARACTER</div>
     <div class="chars" id="chars" role="group" aria-label="Choose your character"></div>
     <div class="ibtns">
       <button class="btn big" id="bStart">▶ START QUEST</button>
       <button class="btn alt big" id="bSkip">⏩ JUST THE RÉSUMÉ</button>
     </div>
-    <div class="controls" id="ctrls"><span>WASD / ↑↓←→ walk</span><span>CLICK to walk there</span><span>E to enter</span><span>←/→ pick character</span><span>M map · R résumé</span></div>
+    <div class="controls" id="ctrls"><span>WASD / ↑↓←→ walk</span><span>CLICK to walk there</span><span>E to enter</span><span>1–4 pick role</span><span>←/→ pick character</span><span>M map · R résumé · H role</span></div>
     <div class="controls"><span class="blink">PRESS ENTER</span></div>
   </div>
 </div>
@@ -188,24 +218,77 @@ a{color:inherit}
 // ---------- DATA ----------
 const EMAIL='tanishajha0608@gmail.com', LINKEDIN='https://www.linkedin.com/in/tanishajha0608', GITHUB='https://github.com/tanishajha0608', RESUME_PDF='';
 
-const SKILLS=[
- ['Product','#ff5d73',['PRDs','Roadmapping','User Research','A/B Testing','Build-vs-Buy','Competitive Analysis','Buyer Personas']],
- ['AI','#6c4ab6',['LLM Evaluation','Agentic Workflows','Prompt Engineering','AWS Bedrock','Gemini','Snowflake Cortex']],
- ['Data & Code','#2ec4b6',['Python','SQL','JavaScript','MongoDB','PostgreSQL','Tableau','Jira']]
-];
+// What the visitor is hiring for. Each role re-frames the town.
+const ROLE_IDS=['pm','ai','data','consult'];
+const ROLES={
+ pm:{label:'Product Management',short:'PM',emoji:'🧭',color:'#ff5d73',blurb:'PM · APM',board:'PM · APM',
+  hero:"I'm a product manager who builds. I find the manual process nobody wants to own, make the build-vs-buy call, and ship the AI workflow that fixes it.",
+  loot:[['+37%','AI-crawler discoverability at Cisco'],['$15K/yr','saved with a build-vs-buy call at Sony'],['12','user interviews behind my Sony and Cisco launches']],
+  why:['<b>I start with users:</b> 8 producer interviews at Sony, 4 engineer interviews at Cisco, buyer personas for Lenovo','<b>I make the call:</b> build-vs-buy with Legal at Sony; an llms.txt agent instead of a costly site rebuild at Cisco','<b>I ship and measure:</b> 5+ GPT tools in production use, answer accuracy doubled with evals, PRD drafting 63% faster'],
+  looking:'new-grad <b>Product Manager / APM</b> roles starting Fall 2027, especially on teams shipping AI products',
+  summary:'Product-focused data science student at UC Riverside with PM experience at Cisco and Sony, now leading a Lenovo consulting team. I take AI products from user research through production.',
+  featured:['cisco','sony','lenovo','bourns','aisc'],
+  resume:[['EXPERIENCE',['lenovo','cisco','sony','bourns']],['LEADERSHIP & PROJECTS',['classmates','hcg','aisc','robotics']]],
+  skills:[['Product',['PRDs','Roadmapping','User Research','A/B Testing','Build-vs-Buy','Competitive Analysis','Buyer Personas']],['AI',['LLM Evaluation','Agentic Workflows','Prompt Engineering','AWS Bedrock','Gemini','Snowflake Cortex']],['Data & Code',['Python','SQL','JavaScript','MongoDB','PostgreSQL','Tableau','Jira']]],
+  subject:'PM role'},
+ ai:{label:'AI Engineer / FDE',short:'AI / FDE',emoji:'🤖',color:'#6c4ab6',blurb:'AI Eng · Forward Deployed',board:'AI ENG · FDE',
+  hero:"I build LLM systems that hold up in production (evals, guardrails, caching, agents), and I build them right next to the people who use them.",
+  loot:[['43→86%','query accuracy after my eval harness'],['−45%','LLM token spend with a schema-aware cache'],['3','AI workflows built at Cisco']],
+  why:['<b>I build the whole LLM stack:</b> a Gemini text-to-MongoDB tool with a 13-question eval harness, a read-only validator and a cache','<b>I threat-model what I ship:</b> write operations, code execution and prompt injection get blocked before a query reaches the database','<b>I work like an FDE:</b> I sit with the users (instructors, Renewals, producers), find the real problem, then build and deploy the fix'],
+  looking:'new-grad <b>AI Engineer and Forward Deployed Engineer</b> roles starting Fall 2027',
+  summary:'Data science student at UC Riverside who builds and deploys LLM systems: eval harnesses, query guardrails, caching and agentic workflows at UCR, Cisco and Sony.',
+  featured:['bourns','cisco','sony','robotics','arcade'],
+  resume:[['EXPERIENCE',['bourns','cisco','sony']],['PROJECTS',['robotics','classmates']],['LEADERSHIP',['hcg','aisc']]],
+  skills:[['AI / LLM',['LLM Evaluation','Agentic Workflows','Prompt Engineering','Text-to-Query','Prompt-Injection Defense']],['ML & Data',['Scikit-learn','Pandas','NumPy','NLP','Feature Engineering','EDA','A/B Testing']],['Languages & APIs',['Python','SQL','JavaScript / Node.js','C++','R','Gemini API']],['Infrastructure',['AWS Bedrock','Azure','Docker','FastAPI','MQTT','MongoDB','PostgreSQL','Snowflake Cortex','Git']]],
+  subject:'AI Engineer / FDE role'},
+ data:{label:'Data Science & Analytics',short:'DATA',emoji:'📊',color:'#2ec4b6',blurb:'Data Scientist · Analyst',board:'DATA SCIENCE',
+  hero:"I'm a data scientist who gets data into shape and then into decisions: pipelines, warehouses, experiments, and models people actually use.",
+  loot:[['10,000+','at-risk accounts flagged by my Snowflake pipeline'],['89%','accuracy on the rover care-recommendation model'],['−58%','per-rider cost after A/B-testing ClassMates+']],
+  why:['<b>I build the pipeline first:</b> live sensor data into FastAPI and Azure SQL Edge; 12 spreadsheets into one PostgreSQL warehouse','<b>I measure:</b> A/B tests and EDA on ClassMates+, a benchmark across 3 Gemini models, a 150+ person survey','<b>I tie numbers to decisions:</b> at-risk signals defined with Cisco Renewals, a build-vs-buy call at Sony'],
+  looking:'new-grad <b>Data Scientist and Data Analyst</b> roles starting Fall 2027',
+  summary:'Data Science student at UC Riverside who builds pipelines and warehouses, runs experiments and evals, and turns results into decisions at Cisco, Sony and for consulting clients.',
+  featured:['robotics','cisco','hcg','bourns','arcade'],
+  resume:[['EXPERIENCE',['cisco','sony','bourns','hcg','lenovo']],['PROJECTS',['robotics','classmates']],['LEADERSHIP',['aisc']]],
+  skills:[['ML & Analysis',['Scikit-learn','Pandas','NumPy','NLP','Feature Engineering','EDA','A/B Testing','LLM Evaluation']],['Languages',['Python','SQL','R','JavaScript']],['Data Infrastructure',['PostgreSQL','MongoDB','Snowflake Cortex','Azure SQL Edge','FastAPI','Docker','MQTT']],['BI & Research',['Tableau','ArcGIS','Dashboards','Surveys']]],
+  subject:'Data role'},
+ consult:{label:'Technical Consulting',short:'CONSULTING',emoji:'🤝',color:'#f2a541',blurb:'Tech · Solutions Consulting',board:'TECH CONSULTING',
+  hero:"I'm a technical consultant: I interview the client, find what's actually wrong, and deliver a fix they can use, whether that's a recommendation, a dashboard or working software.",
+  loot:[['3+ yrs','of client consulting, since freshman year'],['8,000+','students reached by a partnership I set up'],['200+','people at my AI Summit workshop']],
+  why:['<b>I lead client work today:</b> a student consulting team on why business buyers pick MacBook over ThinkPad, for Lenovo','<b>I do the research:</b> 8 producer interviews, a 150+ person survey, buyer personas for IT, procurement and executives','<b>I can build what I recommend:</b> Bedrock tools, Snowflake pipelines, PostgreSQL warehouses, then present them to executives'],
+  looking:'new-grad <b>Technical Consulting, Solutions and Sales Engineering</b> roles starting Fall 2027',
+  summary:'Data science student at UC Riverside leading a Lenovo consulting team, with 3+ years of client work and PM internships at Cisco and Sony. I research the problem, recommend the fix, and can build it.',
+  featured:['lenovo','hcg','sony','cisco','summit'],
+  resume:[['EXPERIENCE',['lenovo','hcg','cisco','sony','bourns']],['LEADERSHIP & PROJECTS',['aisc','classmates','robotics']]],
+  skills:[['Client & Strategy',['Stakeholder Interviews','User Research','Surveys','Buyer Personas','Competitive Analysis','Build-vs-Buy']],['Delivery',['Presentations','Dashboards','PRDs','Roadmapping','Jira']],['Technical',['Python','SQL','PostgreSQL','AWS Bedrock','Snowflake Cortex','Gemini','Tableau']]],
+  subject:'Technical consulting role'}
+};
+const SKILL_COLORS=['#ff5d73','#6c4ab6','#2ec4b6','#f2a541','#3a7bd5'];
+let roleId=null;
+let SKILLS=ROLES.pm.skills;
+
+const CM_BUILT=['Built and launched a campus <b>ride-sharing and group-matching app</b> piloted by <b>200+ UCR students</b>','Refined the matching algorithm with <b>A/B tests and EDA</b>, cutting per-rider cost <b>58%</b> vs. solo rideshare'];
 const PROJECTS=[
- {name:'ClassMates+',role:'Founder, Campus Ride-Sharing App',sub:'Campus ride-sharing app',stack:'Next.js · Vercel · MongoDB · Claude',when:'Jun 2025',
+ {id:'classmates',name:'ClassMates+',role:'Founder, Campus Ride-Sharing App',sub:'Campus ride-sharing app',stack:'Next.js · Vercel · MongoDB',when:'Jun 2025',
   stats:[['200+','UCR students in the pilot'],['−58%','per-rider cost']],
-  bullets:['Piloted a <b>ride-matching app</b> with <b>200+ UCR students</b>; A/B-tested matching to cut per-rider cost <b>58%</b>']}
+  bullets:['Piloted a <b>ride-matching app</b> with <b>200+ UCR students</b>; A/B-tested matching to cut per-rider cost <b>58%</b>'],
+  v:{ai:{role:'Next.js, MongoDB, Vercel',bullets:CM_BUILT},data:{role:'Founder · A/B testing & EDA',bullets:CM_BUILT}}}
 ];
+
+const CISCO_BUILT=['Traced falling LLM-crawler discoverability of Cisco docs through <b>log analysis</b> and <b>4 engineer interviews</b>; built an <b>llms.txt generation agent</b> that raised discoverability <b>37%</b> without a costly site re-architecture','Partnered with Renewals to define at-risk signals, then built a <b>Snowflake Cortex</b> pipeline joining end-of-support and critical-advisory data to flag <b>10,000+ at-risk accounts</b>, saving <b>12 hrs/week</b>','Built an <b>agentic AI workflow</b> that auto-generates telemetry migration reports, saving <b>10 hrs/week</b>'];
+const SONY_BUILT=['Interviewed <b>8 producers</b> to map script-coverage pain points, then built an in-house <b>AWS Bedrock</b> tool after a build-vs-buy analysis with Legal, replacing a third-party vendor and saving <b>$15K/year</b>','Shipped <b>5+ GPT tools</b> used across production and corporate teams, cutting PRD drafting time <b>63%</b>'];
+const BOURNS_BUILT=['Built a <b>Node.js text-to-MongoDB tool on Gemini</b>, used by <b>3 instructors</b> and saving <b>5–10 hrs/week</b>','Built a <b>13-question eval harness</b> and benchmarked <b>3 Gemini models</b>, raising query accuracy from <b>43% to 86%</b>','Threat-modeled LLM-generated queries (write operations, code execution, <b>prompt injection</b>) and built a <b>read-only validator</b> that blocks unsafe queries before they reach the database','Cut LLM token spend <b>45%</b> with a <b>schema-aware cache</b> that answers repeat questions without a model call'];
+const ROBOT_BUILT=['Led the data pipeline for an autonomous rover: real-time soil sensor data over <b>MQTT/Bluetooth</b> into <b>FastAPI</b> and <b>Azure SQL Edge (Docker)</b>, feeding an <b>ML model</b> for care recommendations (<b>89% accuracy</b>)','Built an <b>ArcGIS dashboard</b> for live monitoring of sensor readings and rover recommendations'];
+const HCG_WAREHOUSE='Replaced an edtech client\'s <b>12 disconnected spreadsheets</b> with a <b>PostgreSQL warehouse</b> fed by automated <b>Python/SQL pipelines</b>, giving real-time reporting on <b>200+ students across 6 schools</b>';
+const HCG_SURVEY='Led a <b>5-person team</b> for a fast-food chain losing Gen Z customers; ran a <b>150+ person survey</b> and interviews, found brand perception was the main barrier, and set up a campus partnership reaching <b>8,000+ students</b>';
 
 const ZONES=[
  {id:'about',name:'Home Base',emoji:'🏠',type:'house',x:620,y:560,w:260,h:170,street:800,color:'#ff5d73',wall:'#ffe9d6',roof:'#e0485f',roofType:'peak',win:'#8fd3ff',
   title:"Hi, I'm Tanisha 👋",meta:"Product-minded data scientist · UC Riverside, Class of 2027",
-  intro:"I'm a product manager who builds. I look for the manual process nobody wants to own, decide whether to build or buy, and ship the AI workflow that fixes it. I've done that at Cisco, at Sony, and on campus, and right now I'm leading a student consulting team for Lenovo.",
-  loot:[['+37%','LLM-crawler discoverability at Cisco'],['22 hrs/wk','of manual work automated at Cisco'],['$15K/yr','saved at Sony']],
-  bullets:['<b>Looking for:</b> new-grad Product Manager / APM and Forward Deployed Engineer roles, starting Fall 2027','<b>What I\'m good at:</b> framing the problem, making build-vs-buy calls, and shipping LLM and data products to production','<b>How to play:</b> every building in town is a chapter. Visit them all for a small surprise.'],
-  bulletsTitle:'🧭 Player profile',tags:['Product Management','AI Products','Data Science','Agentic Workflows','FDE']},
+  intro:"I work where product, AI and data meet. I've shipped AI tools at Cisco and Sony, built LLM systems at UCR, and I'm leading a consulting team for Lenovo.",
+  loot:[['+37%','AI-crawler discoverability at Cisco'],['43→86%','LLM answer accuracy after evals'],['$15K/yr','saved at Sony']],
+  bulletsTitle:'🧭 Player profile',
+  bullets:['<b>Looking for:</b> new-grad PM, AI engineering / FDE, data and technical consulting roles starting Fall 2027','<b>How to play:</b> every building in town is a chapter. Visit them all for a small surprise.'],
+  tags:['Product Management','AI Engineering','Data Science','Technical Consulting']},
 
  {id:'lenovo',name:'Lenovo Office',emoji:'💻',type:'office',x:1960,y:1020,w:280,h:210,street:1280,color:'#e2231a',wall:'#f4f4f6',roof:'#2b2b33',roofType:'flat',win:'#9fd0ff',
   title:'Project Manager, Technical Sales Consulting',org:'Lenovo (via Highlander Consulting Group)',short:'Lenovo',when:'Oct 2026 – Present',
@@ -213,7 +296,10 @@ const ZONES=[
   loot:[['4','buyer personas: IT, procurement, executives, end users'],['North America','business buyers studied'],['Website + dashboards','for Lenovo\'s commercial team']],
   bullets:['Lead a student consulting team analyzing <b>why North American business buyers choose MacBook over ThinkPad</b>','Building <b>buyer personas</b> for IT, procurement, executives and end users to flag segments likely to switch to Mac','Turning findings into a <b>website and dashboards</b> for Lenovo\'s commercial team'],
   achievement:['Team Lead','Leading a student consulting team on a live competitive question for Lenovo.'],
-  tags:['Competitive Analysis','Buyer Personas','User Research','Dashboards','Technical Sales']},
+  tags:['Competitive Analysis','Buyer Personas','User Research','Dashboards','Technical Sales'],
+  v:{pm:{why:'I\'m doing user research on real enterprise buyers right now, with personas for IT, procurement, executives and end users.'},
+     consult:{why:'This <i>is</i> technical sales consulting: I lead the team answering a live competitive question for Lenovo\'s commercial org.',intro:'A live client question: why do North American business buyers pick a MacBook over a ThinkPad? I lead the team answering it.'},
+     data:{intro:'Buyer research turned into dashboards for Lenovo\'s commercial team.'}}},
 
  {id:'cisco',name:'Cisco Tower',emoji:'🌐',type:'tower',x:160,y:110,w:280,h:300,street:450,color:'#3a7bd5',wall:'#d7e8fa',roof:'#2f5d9b',roofType:'flat',win:'#5b9be0',
   title:'Product Management Intern',org:'Cisco Systems · Customer Experience',where:'San Jose, CA',when:'Jun 2026 – Sep 2026',
@@ -221,7 +307,11 @@ const ZONES=[
   loot:[['+37%','LLM-crawler discoverability'],['12 hrs/wk','saved monitoring 10,000+ at-risk accounts'],['10 hrs/wk','cut from status reporting']],
   bullets:['Shipped one of Cisco\'s <b>first AI documentation solutions</b>: after log analysis and <b>4 engineer interviews</b>, built an <b>llms.txt agent</b> that raised AI-crawler discoverability of Cisco docs <b>37%</b> without a costly site rebuild','Launched a <b>Snowflake Cortex</b> pipeline with Renewals that flags <b>10,000+ at-risk accounts</b>, saving <b>12 hrs/week</b>','Launched an <b>agentic workflow</b> that auto-generates telemetry migration reports, saving <b>10 hrs/week</b>'],
   achievement:['Early Adopter','Worked on one of Cisco\'s <b>first AI solutions for documentation</b>.'],
-  tags:['AI Agents','llms.txt','Snowflake Cortex','Agentic Workflows','Customer Experience']},
+  tags:['AI Agents','llms.txt','Snowflake Cortex','Agentic Workflows','Customer Experience'],
+  v:{pm:{why:'Three problems, three shipped fixes, and each time I chose the cheaper path over a rebuild.'},
+     ai:{why:'Forward-deployed in practice: I sat with engineers and the Renewals team, found the problem in the logs, then built the agent and the pipeline myself.',intro:'I diagnosed, then built: an LLM agent, a Snowflake Cortex pipeline and an agentic reporting workflow.',bullets:CISCO_BUILT,tags:['LLM Agents','llms.txt','Snowflake Cortex','Agentic AI','Log Analysis']},
+     data:{why:'I defined the at-risk signals with the business, then built the Snowflake pipeline that joins two datasets to flag 10,000+ accounts.',intro:'Two of my three fixes started in the data: server logs and account risk signals.',loot:[['10,000+','at-risk accounts flagged'],['2','datasets joined: end-of-support + advisories'],['+37%','discoverability, traced through log analysis']],bullets:CISCO_BUILT,tags:['Snowflake Cortex','SQL','Log Analysis','Risk Signals','Automation']},
+     consult:{why:'I worked like an internal consultant: interview the stakeholders, define the problem with the business team, then ship the cheapest fix that works.',intro:'Interview the stakeholders, find the root cause, ship the cheapest fix that works.',loot:[['4','engineer interviews to find the root cause'],['10,000+','accounts flagged with Renewals'],['22 hrs/wk','of manual work removed']],bullets:CISCO_BUILT}}},
 
  {id:'sony',name:'Sony Studio Lot',emoji:'🎬',type:'studio',x:1380,y:170,w:360,h:240,street:450,color:'#f2a541',wall:'#f3e4c8',roof:'#c96f2d',roofType:'arch',win:'#ffd98a',
   title:'Product Management & Data Analytics Intern',org:'Sony Pictures Entertainment · TV Production',where:'Los Angeles, CA',when:'Jan 2026 – Apr 2026',
@@ -229,7 +319,11 @@ const ZONES=[
   loot:[['$15K/yr','saved by replacing a third-party vendor'],['5+','GPT tools in production use'],['−63%','PRD drafting time']],
   bullets:['Interviewed <b>8 producers</b> to map script-coverage pain points and led a <b>build-vs-buy decision</b> (cost, turnaround, IP risk) with Legal','Launched an in-house <b>AWS Bedrock</b> tool that replaced a vendor, saving <b>$15K/year</b>','Translated production pain points into <b>5+ GPT tools</b> now in production use, cutting PRD drafting time <b>63%</b>; presented results to the <b>President of Sony Pictures Television Studios</b>'],
   achievement:['Boss Battle Cleared','Presented my work directly to the <b>president of Sony Pictures Television Studios</b>, who is also a co-producer of <b><i>New Girl</i></b>.'],
-  tags:['Build vs. Buy','User Research','AWS Bedrock','GPT','Workflow Automation','Media & Entertainment']},
+  tags:['Build vs. Buy','User Research','AWS Bedrock','GPT','Workflow Automation','Media & Entertainment'],
+  v:{pm:{why:'The full PM loop: producer interviews, a build-vs-buy call with Legal, a shipped replacement, and a demo for the studio president.'},
+     ai:{why:'I built the Bedrock tool in-house to replace a paid vendor, and shipped 5+ GPT tools that production teams use.',intro:'I replaced a paid vendor with an AI tool I built on AWS Bedrock.',bullets:SONY_BUILT,tags:['AWS Bedrock','GPT','LLM Tools','Build vs. Buy','Media & Entertainment']},
+     data:{intro:'Producer interviews plus vendor costs, turned into a build-vs-buy decision that saved $15K a year.'},
+     consult:{why:'The classic consulting loop: 8 client interviews, options weighed with Legal, results presented to the studio president.',intro:'Interview the client, weigh the options with Legal, present to the top.',loot:[['8','producers interviewed'],['$15K/yr','saved by replacing a vendor'],['President','of Sony Pictures TV Studios saw the results']]}}},
 
  {id:'bourns',name:'Bourns Lab',emoji:'🧪',type:'lab',x:560,y:170,w:300,h:240,street:450,color:'#22a99c',wall:'#f4f1ea',roof:'#2aa89c',roofType:'peak',win:'#9be7df',
   title:'AI Product Intern',org:'Bourns College of Engineering, UCR',where:'Riverside, CA',when:'Jun 2025 – Present',
@@ -237,15 +331,21 @@ const ZONES=[
   loot:[['43→86%','answer accuracy after evals'],['5–10 hrs/wk','saved per instructor'],['−45%','AI costs via caching']],
   bullets:['Launched a <b>plain-English student-performance Q&amp;A tool</b> used by <b>3 instructors</b>, saving <b>5–10 hrs/week</b>','Built an <b>eval suite</b> and benchmarked <b>3 Gemini models</b>, doubling answer accuracy from <b>43% to 86%</b>','Added a check <b>blocking unsafe AI-generated database queries</b>; cut AI costs <b>45%</b> by caching repeat questions'],
   achievement:['Accuracy Doubled','Evals took the tool from 43% to 86% correct answers.'],
-  tags:['Gemini','LLM Evaluation','AI Safety','Caching','EdTech']},
+  tags:['Gemini','LLM Evaluation','AI Safety','Caching','EdTech'],
+  v:{pm:{why:'Launched to real users, measured with evals, then made safer and cheaper. The whole product lifecycle in one tool.'},
+     ai:{why:'End-to-end LLM engineering: an eval harness, a threat model, a read-only validator and a schema-aware cache.',title:'AI Product Engineer Intern',intro:'A text-to-MongoDB tool on Gemini, with evals, guardrails and a cache.',loot:[['43→86%','query accuracy after evals'],['13','question eval harness'],['−45%','LLM token spend']],bullets:BOURNS_BUILT,tags:['Gemini API','Node.js','MongoDB','LLM Evals','Prompt-Injection Defense','Caching']},
+     data:{why:'I treated model choice as an experiment: built a benchmark, compared 3 models, and doubled accuracy.',title:'AI Product Engineer Intern',intro:'I measured before I tuned: an eval harness run across 3 Gemini models.',loot:[['43→86%','accuracy on a 13-question harness'],['3','Gemini models benchmarked'],['−45%','token spend']],bullets:BOURNS_BUILT,tags:['Model Evaluation','Benchmarking','MongoDB','Gemini','Caching']}}},
 
  {id:'hcg',name:'Consulting Café',emoji:'☕',type:'cafe',x:140,y:560,w:280,h:180,street:800,color:'#c75b39',wall:'#f6e3cf',roof:'#7a3b2a',roofType:'flat',win:'#ffe1a8',
   title:'Data Analytics Consultant',org:'Highlander Consulting Group',where:'Remote',when:'Oct 2023 – Present',
   intro:'Strategy and data work for real clients, from customer research to database pipelines.',
   loot:[['150+','people surveyed'],['8,000+','students reached by a campus partnership'],['12 → 1','spreadsheets replaced by one database']],
-  bullets:['Led a <b>5-person team</b> for a fast-food chain losing Gen Z customers; ran a <b>150+ person survey</b> and interviews, found brand perception was the main barrier, and set up a campus partnership reaching <b>8,000+ students</b>','Replaced an edtech client\'s <b>12 disconnected spreadsheets</b> with a <b>PostgreSQL</b> database fed by automated <b>Python/SQL pipelines</b>, giving real-time reporting on <b>200+ students across 6 schools</b>'],
+  bullets:[HCG_SURVEY,'Replaced an edtech client\'s <b>12 disconnected spreadsheets</b> with a <b>PostgreSQL</b> database fed by automated <b>Python/SQL pipelines</b>, giving real-time reporting on <b>200+ students across 6 schools</b>'],
   achievement:['Longest-Running Quest','Consulting for clients since freshman year (Oct 2023 – present).'],
-  tags:['User Research','Surveys','PostgreSQL','Python','SQL','Client Work']},
+  tags:['User Research','Surveys','PostgreSQL','Python','SQL','Client Work'],
+  v:{ai:{intro:'Data engineering for a client: from 12 spreadsheets to one warehouse.',bullets:[HCG_WAREHOUSE]},
+     data:{why:'I\'ve built a client\'s warehouse and run a client\'s survey research, start to finish.',intro:'Two clients, two data problems: an edtech company with no warehouse, a fast-food chain with no answers.',loot:[['12 → 1','spreadsheets into one PostgreSQL warehouse'],['200+','students, 6 schools, real-time reporting'],['150+','survey responses analyzed']],bullets:[HCG_WAREHOUSE,HCG_SURVEY],tags:['PostgreSQL','Python','SQL','Data Pipelines','Survey Analysis']},
+     consult:{why:'Client work since freshman year: I led a research engagement and built a client\'s data system.',intro:'Three years of client work: research for a fast-food chain, data systems for an edtech company.',loot:[['5','person team I led'],['8,000+','students reached by the partnership I set up'],['12 → 1','spreadsheets replaced']],bullets:[HCG_SURVEY,HCG_WAREHOUSE]}}},
 
  {id:'aisc',name:'AI Collective Hall',emoji:'🤖',type:'hall',x:1560,y:540,w:300,h:200,street:800,color:'#6c4ab6',wall:'#ece6fb',roof:'#5a3d9e',roofType:'peak',win:'#c7b6ff',
   title:'President',org:'Artificial Intelligence Student Collective',where:'UC Riverside',when:'Jun 2024 – Jun 2026',
@@ -253,15 +353,17 @@ const ZONES=[
   loot:[['63→92%','on-time project delivery'],['4','projects tracked in Jira'],['200+','summit workshop attendees']],
   bullets:['Raised on-time project delivery from <b>63% to 92%</b> across <b>4 projects</b> by introducing <b>Jira tracking</b>','Co-led a <b>90-minute workshop on responsible AI in education</b> at the IEDRC AI Summit for <b>200+ attendees</b>'],
   achievement:['Club President','Led UCR\'s AI Student Collective for two years.'],
-  tags:['Leadership','Jira','Program Management','Responsible AI']},
+  tags:['Leadership','Jira','Program Management','Responsible AI'],
+  v:{pm:{why:'I ran a club like a product org: Jira, delivery metrics, and on-time delivery up from 63% to 92%.'}}},
 
  {id:'summit',name:'Summit Stage',emoji:'🎤',type:'stage',x:1880,y:190,w:300,h:220,street:450,color:'#d6336c',wall:'#2a1438',roof:'#1b1430',roofType:'flat',win:'#ffd35e',
   title:'Speaker · IEDRC AI Summit',org:'Co-led with Atharva Nevasekar & Rishi Dave',where:'Inland Empire, CA',when:'',
   intro:'Growing up in the Bay Area, I was surrounded by the people <i>building</i> AI. At UC Riverside I met the people <i>living with it</i>: teachers fitting AI into their classrooms in real time, students using ChatGPT because it\'s free and it works, and professionals told to "adapt to AI" with little guidance. That gap is growing fast.',
   loot:[['200+','people in the audience'],['90 min','lecture + hands-on workshop'],['3','audiences: educators, students, professionals']],
-  bullets:['Co-led a <b>90-minute workshop on responsible AI in education</b> at the IEDRC AI Summit for <b>200+ attendees</b>','Goal: stop treating AI as a threat and teach people to use it as a <b>co-pilot</b>, with a focus on educators, students, and working professionals','The question I keep asking on my path to AI PM: <b>how do companies scale AI adoption in education ethically and responsibly, without leaving people behind?</b>'],
+  bullets:['Co-led a <b>90-minute workshop on responsible AI in education</b> at the IEDRC AI Summit for <b>200+ attendees</b>','Goal: stop treating AI as a threat and teach people to use it as a <b>co-pilot</b>, with a focus on educators, students, and working professionals','The question I keep asking: <b>how do companies scale AI adoption in education ethically and responsibly, without leaving people behind?</b>'],
   achievement:['Main Stage','Spoke to <b>200+ people</b> at an AI education summit.'],
-  tags:['Public Speaking','AI Education','AI Adoption','Responsible AI']},
+  tags:['Public Speaking','AI Education','AI Adoption','Responsible AI'],
+  v:{consult:{why:'Consultants have to explain technical things to non-technical rooms. I did it for 200+ educators, students and professionals.'}}},
 
  {id:'robotics',name:'Robotics Greenhouse',emoji:'🌱',type:'greenhouse',x:160,y:1030,w:300,h:200,street:1280,color:'#2f9a52',wall:'#c9f0d4',roof:'#8fd6a2',roofType:'arch',win:'#e8fff0',
   title:'Data Science Lead',org:'Lenovo-Sponsored Autonomous Robotics',where:'UC Riverside',when:'Oct 2025 – May 2026',
@@ -269,19 +371,24 @@ const ZONES=[
   loot:[['89%','ML care-recommendation accuracy'],['Real-time','soil sensor stream over MQTT'],['Live','dashboard for the team']],
   bullets:['Led the <b>data pipeline</b> for an autonomous rover, streaming real-time soil sensor data over <b>MQTT</b> into <b>FastAPI</b> and <b>Azure SQL Edge (Docker)</b>','Powered <b>ML care recommendations (89% accuracy)</b> and a <b>live dashboard</b>'],
   achievement:['Rover Wrangler','Kept an autonomous rover\'s plant-care model fed with live sensor data.'],
-  tags:['Data Pipelines','MQTT','FastAPI','Azure SQL Edge','Docker','Robotics']},
+  tags:['Data Pipelines','MQTT','FastAPI','Azure SQL Edge','Docker','Robotics'],
+  v:{ai:{why:'Real-time IoT data into an API, a database and an ML model, all containerized and running on a moving robot.',bullets:ROBOT_BUILT,tags:['FastAPI','Docker','Azure SQL Edge','MQTT / Bluetooth','ML','IoT']},
+     data:{why:'I owned the pipeline from raw sensor readings to model predictions and a live ArcGIS dashboard.',bullets:ROBOT_BUILT,loot:[['89%','model accuracy'],['Real-time','sensor stream over MQTT/Bluetooth'],['ArcGIS','live monitoring dashboard']],tags:['Data Pipelines','ML','ArcGIS','Azure SQL Edge','FastAPI','Docker']}}},
 
  {id:'arcade',name:'Project Arcade',emoji:'🕹️',type:'arcade',x:600,y:1010,w:320,h:220,street:1280,color:'#e84a8a',wall:'#2b1d4a',roof:'#1a1030',roofType:'flat',win:'#ff7ac0',
-  title:'Side Quests',meta:'Things I built because I wanted them to exist',custom:'projects',achievement:['Real Users Unlocked','ClassMates+ was piloted with 200+ UCR students.']},
+  title:'Side Quests',meta:'Things I built because I wanted them to exist',custom:'projects',achievement:['Real Users Unlocked','ClassMates+ was piloted with 200+ UCR students.'],
+  v:{ai:{why:'I built and launched a full-stack app on Next.js, MongoDB and Vercel, and real students used it.'},
+     data:{why:'I used A/B tests and EDA to tune the matching algorithm and cut per-rider cost 58%.'}}},
 
  {id:'skills',name:'Skill Tree',emoji:'🌳',type:'tree',cx:1330,cy:1150,street:1280,color:'#5aa832',
-  title:'Skill Tree',meta:'Three branches, each one leveled up on real projects',custom:'skills'},
+  title:'Skill Tree',meta:'Each branch leveled up on real projects',custom:'skills'},
 
  {id:'library',name:'UCR Library',emoji:'📚',type:'library',x:1580,y:1020,w:280,h:210,street:1280,color:'#8a5a44',wall:'#f1e4cf',roof:'#7d4b37',roofType:'peak',win:'#ffe7a8',
-  title:'University of California, Riverside',meta:'B.S. Data Science · Expected June 2027 · Riverside, CA',
+  title:'University of California, Riverside',meta:'B.S. in Data Science · Expected June 2027 · Riverside, CA',
   intro:'Where the data science foundations come from.',
   bulletsTitle:'📖 Coursework',bullets:['Data Structures & Algorithms','Artificial Intelligence','Database Systems','Software Construction'],
-  tags:['B.S. Data Science','Class of 2027']},
+  tags:['B.S. Data Science','Class of 2027'],
+  v:{ai:{bullets:['Data Structures & Algorithms (C++)','Artificial Intelligence','Database Systems','Software Construction']}}},
 
  {id:'hobbies',name:'Weekend Club',emoji:'🪂',type:'clubhouse',x:1960,y:560,w:280,h:180,street:800,color:'#ff8a3d',wall:'#fff1dc',roof:'#ff8a3d',roofType:'peak',win:'#a8e6ff',
   title:'Off the clock',meta:'What I do when I\'m not shipping things',
@@ -291,7 +398,7 @@ const ZONES=[
   tags:['Skydiving','Cooking','Oil Pastels','Impressionism','Dystopian Fiction']},
 
  {id:'contact',name:'Mailbox',emoji:'📮',type:'mailbox',cx:1170,cy:730,street:800,color:'#e63946',
-  title:'Send Tanisha a letter',meta:"Hiring for PM, APM, or FDE? Let's talk.",custom:'contact'}
+  title:'Send Tanisha a letter',meta:"Let's talk.",custom:'contact'}
 ];
 ZONES.forEach((z,i)=>{
   z.i=i;
@@ -301,6 +408,17 @@ ZONES.forEach((z,i)=>{
   else {z.door={x:z.x+z.w/2,y:z.y+z.h+18};z.rect={x:z.x,y:z.y,w:z.w,h:z.h};z.mark={x:z.x+z.w/2,y:z.y-30};}
 });
 const byId=id=>ZONES.find(z=>z.id===id);
+// Merge the role-specific version of a zone or project over its base content.
+const M=o=>(roleId&&o.v&&o.v[roleId])?Object.assign({},o,o.v[roleId]):o;
+function Z(id){
+  let m=M(byId(id));
+  if(id==='about'&&roleId){const r=ROLES[roleId];m=Object.assign({},m,{meta:`Hiring for ${r.label}? Here's my case.`,intro:r.hero,loot:r.loot,bulletsTitle:`🎯 Why me for ${r.short}`,
+    bullets:[...r.why,`<b>Looking for:</b> ${r.looking}`,'<b>How to play:</b> the ★ buildings are my strongest work for this role. Visit every building for a small surprise.']});}
+  if(id==='skills')m=Object.assign({},m,{meta:`${SKILLS.length} branches, each one leveled up on real projects`});
+  return m;
+}
+const featured=()=>roleId?ROLES[roleId].featured:[];
+const isFeat=id=>featured().includes(id);
 const CHARS={
   female:{label:'Female',hair:'#2a1a14',len:22,shirt:'#ff5d73',trim:'#e0485f',skin:'#c68863'},
   male:{label:'Male',hair:'#2a1a14',len:4,shirt:'#3a7bd5',trim:'#2f5d9b',skin:'#b87a55'},
@@ -478,7 +596,7 @@ function buildStatic(){
   g.fillStyle='rgba(0,0,0,.2)';rr(g,b.x+5,b.y+6,b.w,b.h,6);g.fill();
   g.fillStyle='#1b1430';rr(g,b.x,b.y,b.w,b.h,6);g.fill();g.strokeStyle='#ffc94a';g.lineWidth=3;rr(g,b.x+5,b.y+5,b.w-10,b.h-10,4);g.stroke();
   g.textAlign='center';g.textBaseline='middle';g.font='8px '+PIX;g.fillStyle='#ff9fd2';g.fillText('NOW OPEN TO',b.x+b.w/2,b.y+22);
-  g.font='11px '+PIX;g.fillStyle='#ffc94a';g.fillText('PM·APM·FDE',b.x+b.w/2,b.y+43);
+  g.font='11px '+PIX;g.fillStyle='#ffc94a';g.fillText(roleId?ROLES[roleId].board:'PM · AI · DATA',b.x+b.w/2,b.y+43);
   g.font='8px '+PIX;g.fillStyle='#fff';g.fillText('NEW GRAD · FALL 2027',b.x+b.w/2,b.y+62);
   // signpost
   const s=SIGNPOST;g.fillStyle='#6b4430';g.fillRect(s.x-3,s.y-50,6,52);
@@ -517,26 +635,29 @@ function updateHUD(){
   let rk=RANKS[0][1];RANKS.forEach(([k,t])=>{if(n>=k)rk=t});$('rank').textContent=rk;
 }
 let toastT;function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
-function nextZone(cur){const order=ZONES.filter(z=>z.id!==cur);return order.find(z=>!visited.has(z.id))||(cur!=='contact'?byId('contact'):byId('about'));}
+function nextZone(cur){const f=featured();const order=[...f.map(byId),...ZONES.filter(z=>!f.includes(z.id))].filter(z=>z.id!==cur);return order.find(z=>!visited.has(z.id))||(cur!=='contact'?byId('contact'):byId('about'));}
 function lootHTML(l){return `<div class="loot">${l.map(([n,s])=>`<div class="stat"><b>${n}</b><span>${s}</span></div>`).join('')}</div>`}
+const li=b=>`<li>${b}</li>`;
 function customHTML(z){
-  if(z.custom==='projects')return `<p class="m-intro">One cabinet so far, with more on the way. Insert coin.</p>`+PROJECTS.map(p=>`<div class="cab"><h3>🕹️ ${p.name}</h3><div class="k">${p.sub.toUpperCase()} · ${p.when.toUpperCase()}<br>${p.stack}</div>${lootHTML(p.stats)}<ul style="margin-top:12px">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
-  if(z.custom==='skills')return `<p class="m-intro">Every branch was grown on a real project, not a tutorial.</p>`+SKILLS.map(([n,c,list])=>`<div class="branch" style="--bc:${c}"><h4>${n.toUpperCase()}</h4><div class="tags" style="margin:0">${list.map(s=>`<span class="tag">${s}</span>`).join('')}</div></div>`).join('');
-  if(z.custom==='contact')return `<p class="m-intro">Thanks for walking through my town! I'm looking for <b>new-grad PM / APM and Forward Deployed Engineer</b> roles starting Fall 2027, especially on teams shipping AI products. I'd love to chat.</p>
-   <div class="links"><a class="btn big" href="mailto:${EMAIL}?subject=Saw%20your%20Product%20Quest%20portfolio">✉️ EMAIL ME</a><a class="btn alt" href="${LINKEDIN}" target="_blank" rel="noopener">in LINKEDIN</a><a class="btn alt" href="${GITHUB}" target="_blank" rel="noopener">⌘ GITHUB</a>${RESUME_PDF?`<a class="btn alt" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 RÉSUMÉ PDF</a>`:''}</div>
-   <p class="muted">${EMAIL}</p>`;
+  if(z.custom==='projects')return `<p class="m-intro">One cabinet so far, with more on the way. Insert coin.</p>`+PROJECTS.map(M).map(p=>`<div class="cab"><h3>🕹️ ${p.name}</h3><div class="k">${p.sub.toUpperCase()} · ${p.when.toUpperCase()}<br>${p.stack}</div>${lootHTML(p.stats)}<ul style="margin-top:12px">${p.bullets.map(li).join('')}</ul></div>`).join('');
+  if(z.custom==='skills')return `<p class="m-intro">Every branch was grown on a real project, not a tutorial.${roleId?` This is the ${ROLES[roleId].short} build.`:''}</p>`+SKILLS.map(([n,list],i)=>`<div class="branch" style="--bc:${SKILL_COLORS[i%SKILL_COLORS.length]}"><h4>${n.toUpperCase()}</h4><div class="tags" style="margin:0">${list.map(s=>`<span class="tag">${s}</span>`).join('')}</div></div>`).join('');
+  if(z.custom==='contact'){const r=roleId?ROLES[roleId]:null;const subj=encodeURIComponent('Saw your Product Quest portfolio'+(r?` (${r.subject})`:''));
+   return `<p class="m-intro">Thanks for walking through my town! I'm looking for ${r?r.looking:'new-grad PM, AI engineering / FDE, data and technical consulting roles starting Fall 2027'}. I'd love to chat.</p>
+   <div class="links"><a class="btn big" href="mailto:${EMAIL}?subject=${subj}">✉️ EMAIL ME</a><a class="btn alt" href="${LINKEDIN}" target="_blank" rel="noopener">in LINKEDIN</a><a class="btn alt" href="${GITHUB}" target="_blank" rel="noopener">⌘ GITHUB</a>${RESUME_PDF?`<a class="btn alt" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 RÉSUMÉ PDF</a>`:''}</div>
+   <p class="muted">${EMAIL}</p>`;}
   return '';
 }
 function zoneHTML(z){
   let h=`<div class="m-head" style="--zc:${z.color}"><div class="m-emoji">${z.emoji}</div><div><div class="m-loc">📍 ${z.name.toUpperCase()}</div><h2 id="mtitle">${z.title}</h2><div class="m-meta">${z.meta}</div></div></div><div class="m-body" style="--zc:${z.color}">`;
+  if(z.why&&isFeat(z.id)){const r=ROLES[roleId];h+=`<div class="why" style="--rc:${r.color}"><small>★ TOP PICK FOR ${r.short} ROLES</small><div>${z.why}</div></div>`;}
   if(z.achievement)h+=`<div class="ach"><span class="ai">🏆</span><div><small>ACHIEVEMENT UNLOCKED: ${z.achievement[0].toUpperCase()}</small>${z.achievement[1]}</div></div>`;
   if(z.intro)h+=`<p class="m-intro">${z.intro}</p>`;
   if(z.loot)h+=`<div class="sec">💎 LOOT COLLECTED</div>`+lootHTML(z.loot);
-  if(z.bullets)h+=`<div class="sec">${(z.bulletsTitle||'📜 Quest log').toUpperCase()}</div><ul>${z.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+  if(z.bullets)h+=`<div class="sec">${(z.bulletsTitle||'📜 Quest log').toUpperCase()}</div><ul>${z.bullets.map(li).join('')}</ul>`;
   if(z.custom)h+=customHTML(z);
   if(z.tags)h+=`<div class="tags">${z.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
   const nz=nextZone(z.id);
-  h+=`</div><div class="m-foot"><span class="muted">${visited.size}/${TOTAL} discovered</span><button class="btn" data-go="${nz.id}">NEXT STOP: ${nz.emoji} ${nz.name.toUpperCase()} →</button></div>`;
+  h+=`</div><div class="m-foot"><span class="muted">${visited.size}/${TOTAL} discovered</span><button class="btn" data-go="${nz.id}">NEXT STOP: ${isFeat(nz.id)&&!visited.has(nz.id)?'★ ':''}${nz.emoji} ${nz.name.toUpperCase()} →</button></div>`;
   return h;
 }
 function showModal(html,wide){mcontent.innerHTML=html;modal.classList.toggle('wide',!!wide);overlay.hidden=false;modalOpen=true;route=null;pending=null;for(const k in keys)keys[k]=false;modal.scrollTop=0;$('mclose').focus({preventScroll:true});$('prompt').hidden=true;}
@@ -544,60 +665,91 @@ function closeModal(){if(!modalOpen)return;overlay.hidden=true;modalOpen=false;b
   if(visited.size>=TOTAL&&!finaleShown){finaleShown=true;setTimeout(finale,250);}}
 function openZone(z){
   const first=!visited.has(z.id);
-  if(first){visited.add(z.id);try{localStorage.setItem('tj-quest-v1',JSON.stringify([...visited]))}catch(e){}updateHUD();jingle();burst(z.door.x,z.door.y-30,z.color);toast(`★ DISCOVERED ★<br>${z.emoji} ${z.name.toUpperCase()} +100 XP`+(z.achievement?`<br>🏆 ${z.achievement[0].toUpperCase()}`:''));}
+  if(first){visited.add(z.id);try{localStorage.setItem('tj-quest-v1',JSON.stringify([...visited]))}catch(e){}updateHUD();jingle();burst(z.door.x,z.door.y-30,isFeat(z.id)?'#ff5d73':z.color);toast(`★ DISCOVERED ★<br>${z.emoji} ${z.name.toUpperCase()} +100 XP`+(z.achievement?`<br>🏆 ${z.achievement[0].toUpperCase()}`:''));}
   else blip(880,.07);
-  showModal(zoneHTML(z));
+  showModal(zoneHTML(Z(z.id)));
 }
 function warpTo(z){burst(P.x,P.y-20,'#ffffff');P.x=z.door.x;P.y=z.door.y+22;P.face='up';burst(P.x,P.y-20,'#ffc94a');}
 function travelHTML(){
-  return `<div class="m-head" style="--zc:#6c4ab6"><div class="m-emoji">🗺️</div><div><div class="m-loc">FAST TRAVEL</div><h2 id="mtitle">Where to?</h2><div class="m-meta">Short on time? Jump straight to any chapter.</div></div></div>
-  <div class="travel">${ZONES.map(z=>`<button data-go="${z.id}" class="${visited.has(z.id)?'done':''}"><span class="e">${z.emoji}</span><span>${z.name}<small>${z.id==='about'?'Intro':z.id==='contact'?'Get in touch':(z.short||(z.org?z.org.split(' · ')[0]:z.title))}</small></span>${visited.has(z.id)?'<span class="ck">✓</span>':''}</button>`).join('')}</div>`;
+  const f=featured();const list=[...f.map(byId),...ZONES.filter(z=>!f.includes(z.id))];
+  return `<div class="m-head" style="--zc:#6c4ab6"><div class="m-emoji">🗺️</div><div><div class="m-loc">FAST TRAVEL</div><h2 id="mtitle">Where to?</h2><div class="m-meta">${roleId?`★ marks my strongest work for ${ROLES[roleId].label}.`:'Short on time? Jump straight to any chapter.'}</div></div></div>
+  <div class="travel">${list.map(z=>`<button data-go="${z.id}" class="${visited.has(z.id)?'done':''} ${f.includes(z.id)?'star':''}"><span class="e">${z.emoji}</span><span>${z.name}<small>${z.id==='about'?'Intro':z.id==='contact'?'Get in touch':(z.short||(z.org?z.org.split(' · ')[0]:z.title))}</small>${f.includes(z.id)?'<span class="tp">★ TOP PICK</span>':''}</span>${visited.has(z.id)?'<span class="ck">✓</span>':''}</button>`).join('')}</div>`;
+}
+function roleHTML(){
+  return `<div class="m-head" style="--zc:#1b1430"><div class="m-emoji">🎯</div><div><div class="m-loc">RECRUITER SETTINGS</div><h2 id="mtitle">What are you hiring for?</h2><div class="m-meta">I'll reframe the town and point you to the work that fits.</div></div></div>
+  <div class="rolegrid">${ROLE_IDS.map(id=>{const r=ROLES[id];return `<button data-role="${id}" class="${id===roleId?'on':''}" style="--rc:${r.color}"><span class="e">${r.emoji}</span><b>${r.label}</b><small>${r.blurb}</small></button>`}).join('')}</div>`;
 }
 function resumeHTML(){
-  const item=z=>`<div class="r-item"><div class="r-row"><b>${z.org}</b><span>${z.when}</span></div><div class="r-row sub"><i>${z.title}</i><span>${z.where||''}</span></div><ul>${z.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
-  const cm=PROJECTS[0];
-  return `<div class="resume"><h1 id="mtitle">Tanisha Jha</h1>
+  const r=ROLES[roleId||'pm'];
+  const item=id=>{
+    if(id==='classmates'){const p=M(PROJECTS[0]);return `<div class="r-item"><div class="r-row"><b>${p.name}</b><span>${p.when}</span></div><div class="r-row sub"><i>${p.role}</i></div><ul>${p.bullets.map(li).join('')}</ul></div>`;}
+    const z=Z(id);return `<div class="r-item"><div class="r-row"><b>${z.org}</b><span>${z.when}</span></div><div class="r-row sub"><i>${z.title}</i><span>${z.where||''}</span></div><ul>${z.bullets.map(li).join('')}</ul></div>`;};
+  return `<div class="resume"><div class="rtag" style="--rc:${r.color}">${r.emoji} TAILORED FOR ${r.label.toUpperCase()} <button data-roleopen="1">change</button></div><h1 id="mtitle">Tanisha Jha</h1>
   <div class="c"><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/tanishajha0608</a> · <a href="${GITHUB}" target="_blank" rel="noopener">github.com/tanishajha0608</a></div>
-  <p>Product-focused data science student at UC Riverside with PM experience at Cisco and Sony, now leading a Lenovo consulting team, shipping AI products from user research through production. Seeking new-grad PM / APM and FDE roles, Fall 2027.</p>
-  <h3>EDUCATION</h3><div class="r-item"><div class="r-row"><b>University of California, Riverside</b><span>Expected Jun 2027</span></div><div class="r-row sub"><i>B.S. in Data Science</i></div><ul><li>Coursework: ${byId('library').bullets.join(', ')}</li></ul></div>
-  <h3>EXPERIENCE</h3>${['lenovo','cisco','sony','bourns'].map(id=>item(byId(id))).join('')}
-  <h3>LEADERSHIP &amp; PROJECTS</h3><div class="r-item"><div class="r-row"><b>${cm.name}</b><span>${cm.when}</span></div><div class="r-row sub"><i>${cm.role}</i></div><ul>${cm.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
-  ${['hcg','aisc','robotics'].map(id=>item(byId(id))).join('')}
-  <h3>SKILLS</h3>${SKILLS.map(([n,,l])=>`<div style="margin-bottom:5px"><b>${n}:</b> ${l.join(', ')}</div>`).join('')}
+  <p>${r.summary} Seeking ${r.looking}.</p>
+  <h3>EDUCATION</h3><div class="r-item"><div class="r-row"><b>University of California, Riverside</b><span>Expected Jun 2027</span></div><div class="r-row sub"><i>B.S. in Data Science</i></div><ul><li>Coursework: ${Z('library').bullets.join(', ')}</li></ul></div>
+  ${r.resume.map(([h,ids])=>`<h3>${h.replace('&','&amp;')}</h3>${ids.map(item).join('')}`).join('')}
+  <h3>SKILLS</h3>${SKILLS.map(([n,l])=>`<div style="margin-bottom:5px"><b>${n}:</b> ${l.join(', ')}</div>`).join('')}
   <h3>INTERESTS</h3><div>Extreme sports (skydiving), cooking, impressionist art in oil pastels, dystopian novels</div>
   </div><div class="m-foot">${RESUME_PDF?`<a class="btn" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 DOWNLOAD PDF</a>`:'<span></span>'}<button class="btn alt" data-play="1">▶ BACK TO THE GAME</button></div>`;
 }
 function finale(){
+  const r=roleId?ROLES[roleId]:null;
   jingle([523,659,784,1047,1319]);for(let i=0;i<160;i++)confetti.push({x:vw/2+(Math.random()-.5)*200,y:vh*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:['#ff5d73','#ffc94a','#2ec4b6','#6c4ab6','#3a7bd5'][i%5],life:3+Math.random()*1.5});
   showModal(`<div class="m-head" style="--zc:#ffb627;color:var(--ink)"><div class="m-emoji">🏆</div><div><div class="m-loc">QUEST COMPLETE</div><h2 id="mtitle">You found every building!</h2><div class="m-meta">Rank unlocked: Legendary Recruiter · ${TOTAL*100} XP</div></div></div>
-   <div class="m-body"><p class="m-intro">Thanks for exploring. That's the whole map, and every number in it came from real work. There's one level left: <b>a conversation</b>.</p>
-   <div class="links"><a class="btn big" href="mailto:${EMAIL}?subject=I%20beat%20your%20Product%20Quest">✉️ START FINAL LEVEL</a><a class="btn alt" href="${LINKEDIN}" target="_blank" rel="noopener">in LINKEDIN</a>${RESUME_PDF?`<a class="btn alt" href="${RESUME_PDF}" target="_blank" rel="noopener">📄 RÉSUMÉ</a>`:''}</div></div>
+   <div class="m-body"><p class="m-intro">Thanks for exploring. That's the whole map, and every number in it came from real work. There's one level left: <b>a conversation</b>${r?` about your ${r.label} role`:''}.</p>
+   <div class="links"><a class="btn big" href="mailto:${EMAIL}?subject=${encodeURIComponent('I beat your Product Quest'+(r?` (${r.subject})`:''))}">✉️ START FINAL LEVEL</a><a class="btn alt" href="${LINKEDIN}" target="_blank" rel="noopener">in LINKEDIN</a><button class="btn alt" data-resume="1">📄 TAILORED RÉSUMÉ</button></div></div>
    <p class="muted" style="padding:0 24px">${EMAIL}</p><div class="m-foot"><span class="muted">Progress saves in this browser.</span><button class="btn alt" data-play="1">KEEP EXPLORING</button></div>`);
+}
+const ROLE_ALIAS={pm:'pm',apm:'pm',product:'pm',ai:'ai',fde:'ai',engineer:'ai',data:'data',ds:'data',analytics:'data',consult:'consult',consulting:'consult'};
+function setRole(id,announce){
+  if(!ROLES[id])return;roleId=id;SKILLS=ROLES[id].skills;
+  try{localStorage.setItem('tj-role',id)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('for',id);history.replaceState(null,'',u)}catch(e){}
+  document.querySelectorAll('.rolebtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===id));
+  $('rlabel').textContent=ROLES[id].short;
+  buildStatic();
+  if(announce){blip(780,.07);toast(`${ROLES[id].emoji} HIRING FOR ${ROLES[id].label.toUpperCase()}<br>Head for the ★ buildings first.`);}
 }
 overlay.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
   if(go){const z=byId(go.dataset.go);overlay.hidden=true;modalOpen=false;warpTo(z);setTimeout(()=>openZone(z),180);return;}
+  const rb=e.target.closest('[data-role]');
+  if(rb){overlay.hidden=true;modalOpen=false;setRole(rb.dataset.role,true);return;}
+  if(e.target.closest('[data-roleopen]')){showModal(roleHTML(),true);return;}
+  if(e.target.closest('[data-resume]')){showModal(resumeHTML(),true);return;}
   if(e.target.closest('[data-play]')||e.target===overlay)closeModal();
 });
 $('mclose').onclick=closeModal;
+$('bRole').onclick=()=>{blip(700,.06);showModal(roleHTML(),true)};
 $('bTravel').onclick=()=>{blip(700,.06);showModal(travelHTML(),true)};
 $('bResume').onclick=()=>{blip(700,.06);showModal(resumeHTML(),true)};
 $('bSound').onclick=()=>{soundOn=!soundOn;$('bSound').textContent=soundOn?'🔊':'🔇';blip(600,.06)};
 $('prompt').onclick=()=>{if(near)openZone(near)};
-function start(){if(started)return;started=true;$('intro').hidden=true;jingle([392,523,659]);setTimeout(()=>toast('Walk to a building and press E,<br>or just click it.'),600);}
+function start(){
+  if(started)return true;
+  if(!roleId){const el=$('roles');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');$('rolehint').classList.add('show');blip(200,.12);return false;}
+  started=true;$('intro').hidden=true;jingle([392,523,659]);
+  setTimeout(()=>toast(`Hiring for ${ROLES[roleId].label}?<br>Start with the ★ buildings.`),600);return true;
+}
 $('bStart').onclick=start;
-$('bSkip').onclick=()=>{start();setTimeout(()=>showModal(resumeHTML(),true),50)};
+$('bSkip').onclick=()=>{if(start())setTimeout(()=>showModal(resumeHTML(),true),50)};
 const touch=matchMedia('(pointer:coarse)').matches;
 if(touch){$('ctrls').innerHTML='<span>TAP anywhere to walk</span><span>TAP a building to enter</span>';}
 
 addEventListener('keydown',e=>{
-  if(!started){if(e.key==='Enter'){e.preventDefault();start();}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const ids=Object.keys(CHARS);const n=(ids.indexOf(charId)+(e.key==='ArrowRight'?1:ids.length-1))%ids.length;pickChar(ids[n]);}return;}
+  if(!started){
+    if(e.key==='Enter'){e.preventDefault();start();}
+    else if(['1','2','3','4'].includes(e.key)){setRole(ROLE_IDS[+e.key-1]);blip(780,.07);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const ids=Object.keys(CHARS);const n=(ids.indexOf(charId)+(e.key==='ArrowRight'?1:ids.length-1))%ids.length;pickChar(ids[n]);}
+    return;}
   if(modalOpen){if(e.key==='Escape')closeModal();return;}
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;route=null;pending=null;e.preventDefault();}
   if((k==='e'||k==='enter'||k===' ')&&near){e.preventDefault();openZone(near);}
   if(k==='m')$('bTravel').click();
   if(k==='r')$('bResume').click();
+  if(k==='h')$('bRole').click();
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
@@ -664,7 +816,7 @@ function drawSkillTree(z){const{cx,cy}=z;
   ctx.fillStyle='#57361f';ctx.fillRect(cx+8,cy-106,8,80);
   [[0,-170,108,'#2f7d3a'],[-80,-128,64,'#2f7d3a'],[80,-128,64,'#2f7d3a'],[0,-185,92,'#3f9a46'],[-35,-210,50,'#55b04f'],[30,-150,42,'#4aa648'],[-14,-226,22,'#7ad06a']].forEach(([dx,dy,r,c])=>{ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,r);});
   const fr=[[-70,-150],[60,-200],[-20,-120],[85,-120],[-50,-230],[10,-250],[40,-110],[-95,-110],[20,-180],[-40,-185]];
-  fr.forEach(([dx,dy],i)=>{const c=SKILLS[i%SKILLS.length][1];const p=1+Math.sin(T*3+i)*.18;ctx.fillStyle=c+'55';circ(ctx,cx+dx,cy+dy,13*p);ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,8);ctx.fillStyle='rgba(255,255,255,.7)';circ(ctx,cx+dx-3,cy+dy-3,2.5);});
+  fr.forEach(([dx,dy],i)=>{const c=SKILL_COLORS[i%SKILLS.length];const p=1+Math.sin(T*3+i)*.18;ctx.fillStyle=c+'55';circ(ctx,cx+dx,cy+dy,13*p);ctx.fillStyle=c;circ(ctx,cx+dx,cy+dy,8);ctx.fillStyle='rgba(255,255,255,.7)';circ(ctx,cx+dx-3,cy+dy-3,2.5);});
   drawSign(ctx,cx,cy-44,'SKILL TREE','🌳');
 }
 function drawChar(c,x,y,f,ph,bob,moving,id){
@@ -688,9 +840,13 @@ function drawChar(c,x,y,f,ph,bob,moving,id){
     else if(f==='left')c.fillRect(x-7,by-38,3,eh);else c.fillRect(x+4,by-38,3,eh);}
 }
 function drawPlayer(){const ph=P.moving?Math.sin(P.anim):0;const bob=P.moving?Math.abs(ph)*-2:Math.sin(T*2.5)*.8;drawChar(ctx,Math.round(P.x),Math.round(P.y),P.face,ph,bob,P.moving,charId);}
-function drawMarker(z){const b=Math.sin(T*3+z.i)*4,x=z.mark.x,y=z.mark.y+b,v=visited.has(z.id);
-  ctx.fillStyle='rgba(0,0,0,.25)';circ(ctx,x+2,y+3,14);ctx.fillStyle=v?'#2ec4b6':'#ffc94a';circ(ctx,x,y,14);ctx.strokeStyle='#1b1430';ctx.lineWidth=3;ctx.stroke();
+function star(g,x,y,ro,ri){g.beginPath();for(let i=0;i<10;i++){const r=i%2?ri:ro,a=-Math.PI/2+i*Math.PI/5;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}g.closePath();g.fill();}
+function drawMarker(z){const b=Math.sin(T*3+z.i)*4,x=z.mark.x,y=z.mark.y+b,v=visited.has(z.id),f=isFeat(z.id),R0=f?17:14;
+  ctx.fillStyle='rgba(0,0,0,.25)';circ(ctx,x+2,y+3,R0);
+  if(f&&!v){ctx.fillStyle=`rgba(255,93,115,${.28+Math.sin(T*5)*.14})`;circ(ctx,x,y,R0+9);}
+  ctx.fillStyle=v?'#2ec4b6':(f?'#ff5d73':'#ffc94a');circ(ctx,x,y,R0);ctx.strokeStyle=f?'#ffc94a':'#1b1430';ctx.lineWidth=f?4:3;ctx.stroke();
   if(v){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x-1,y+5);ctx.lineTo(x+7,y-5);ctx.stroke();}
+  else if(f){ctx.fillStyle='#fff';star(ctx,x,y+1,10,4.2);}
   else{ctx.fillStyle='#1b1430';ctx.fillRect(x-2,y-8,4,10);ctx.fillRect(x-2,y+4,4,4);}
 }
 function render(){
@@ -730,7 +886,7 @@ function renderMini(){
   const sx=mini.width/W,sy=mini.height/H;mg.fillStyle='#86d06f';mg.fillRect(0,0,mini.width,mini.height);
   mg.strokeStyle='#ebd6a3';mg.lineWidth=4;STREETS.forEach(s=>{mg.beginPath();mg.moveTo(s[0]*sx,s[1]*sy);mg.lineTo(s[2]*sx,s[3]*sy);mg.stroke();});
   mg.fillStyle='#5cc1e0';mg.beginPath();mg.ellipse(POND.x*sx,POND.y*sy,POND.rx*sx,POND.ry*sy,0,0,Math.PI*2);mg.fill();
-  ZONES.forEach(z=>{const r=z.rect;mg.fillStyle=visited.has(z.id)?z.color:'#6b5f7e';if(z.type==='tree'){circ(mg,z.cx*sx,(z.cy-150)*sy,9)}else if(z.type==='mailbox'){mg.fillRect(z.cx*sx-3,(z.cy-40)*sy,6,6)}else mg.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);});
+  ZONES.forEach(z=>{const r=z.rect;mg.fillStyle=visited.has(z.id)?z.color:(isFeat(z.id)?'#ff5d73':'#6b5f7e');if(z.type==='tree'){circ(mg,z.cx*sx,(z.cy-150)*sy,9)}else if(z.type==='mailbox'){mg.fillRect(z.cx*sx-3,(z.cy-40)*sy,6,6)}else mg.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);});
   mg.strokeStyle='rgba(27,20,48,.6)';mg.lineWidth=1;mg.strokeRect(cam.x*sx,cam.y*sy,vw/scale*sx,vh/scale*sy);
   mg.fillStyle='#fff';circ(mg,P.x*sx,P.y*sy,4.5);mg.fillStyle='#ff5d73';circ(mg,P.x*sx,P.y*sy,3);
 }
@@ -744,6 +900,12 @@ function drawPreviews(){charsEl.querySelectorAll('.char').forEach(b=>{const g=b.
 function pickChar(id){charId=id;try{localStorage.setItem('tj-char',id)}catch(e){}charsEl.querySelectorAll('.char').forEach(b=>b.setAttribute('aria-pressed',b.dataset.char===id));blip(id==='female'?660:id==='male'?520:780,.07);}
 charsEl.addEventListener('click',e=>{const b=e.target.closest('.char');if(b)pickChar(b.dataset.char)});
 drawPreviews();setTimeout(drawPreviews,300);
+const rolesEl=$('roles');
+rolesEl.innerHTML=ROLE_IDS.map(id=>{const r=ROLES[id];return `<button class="rolebtn" data-role="${id}" aria-pressed="false"><span class="re">${r.emoji}</span><b>${r.label.toUpperCase()}</b><small>${r.blurb}</small></button>`}).join('');
+rolesEl.addEventListener('click',e=>{const b=e.target.closest('.rolebtn');if(b){setRole(b.dataset.role);$('rolehint').classList.remove('show');blip(780,.07);}});
+{let init=null;try{const q=new URLSearchParams(location.search).get('for');if(q)init=ROLE_ALIAS[q.toLowerCase()];}catch(e){}
+ if(!init){try{const sv=localStorage.getItem('tj-role');if(ROLES[sv])init=sv;}catch(e){}}
+ if(init)setRole(init);}
 
 updateHUD();buildStatic();
 if(document.fonts&&document.fonts.load)document.fonts.load('10px "Press Start 2P"').then(buildStatic).catch(()=>{});
